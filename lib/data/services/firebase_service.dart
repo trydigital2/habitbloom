@@ -11,14 +11,19 @@ class FirebaseService {
     if (_initialized) return;
     if (!AppConfig.useFirebase) return;
     if (Firebase.apps.isEmpty) {
-      await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+      await Firebase.initializeApp(
+        options: DefaultFirebaseOptions.currentPlatform,
+      );
     }
     _initialized = true;
   }
 
   static bool get isInitialized => _initialized;
 
-  static AppException mapError(Object error, [String fallback = 'Something went wrong']) {
+  static AppException mapError(
+    Object error, [
+    String fallback = 'Something went wrong',
+  ]) {
     if (error is AppException) return error;
     if (error is FirebaseException) {
       return StorageException(error.message ?? fallback, code: error.code);

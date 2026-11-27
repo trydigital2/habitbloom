@@ -12,7 +12,8 @@ class StreakCalculator {
     var streak = 0;
     var checked = 0;
 
-    while (checked < 3660 && !cursor.isBefore(DateUtilsX.startOfDay(habit.createdAt))) {
+    while (checked < 3660 &&
+        !cursor.isBefore(DateUtilsX.startOfDay(habit.createdAt))) {
       checked++;
       final key = DateUtilsX.dateKey(cursor);
       if (!habit.isScheduledOn(cursor)) {
@@ -70,13 +71,12 @@ class StreakCalculator {
     return <String, bool>{
       for (final day in days)
         DateUtilsX.dateKey(day):
-            habit.isScheduledOn(day) && completionDates.contains(DateUtilsX.dateKey(day)),
+            habit.isScheduledOn(day) &&
+            completionDates.contains(DateUtilsX.dateKey(day)),
     };
   }
 
-  static DateTime? lastCompletion({
-    required Set<String> completionDates,
-  }) {
+  static DateTime? lastCompletion({required Set<String> completionDates}) {
     if (completionDates.isEmpty) return null;
     final dates = completionDates.map(DateUtilsX.dateFromKey).toList()..sort();
     return dates.last;

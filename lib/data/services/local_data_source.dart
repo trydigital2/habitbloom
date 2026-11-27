@@ -18,7 +18,8 @@ class LocalDataSource implements HabitDataSource {
   final LocalStorageService _store;
   final Map<String, StreamController<List<Habit>>> _habitControllers = {};
   final Map<String, StreamController<List<HabitLog>>> _logControllers = {};
-  final Map<String, StreamController<List<Achievement>>> _achievementControllers = {};
+  final Map<String, StreamController<List<Achievement>>>
+  _achievementControllers = {};
   final Map<String, StreamController<AppUser?>> _userControllers = {};
 
   @override
@@ -108,7 +109,9 @@ class LocalDataSource implements HabitDataSource {
   }) async {
     final habits = await _readHabits();
     final logs = await _readLogs();
-    habits.removeWhere((habit) => habit.id == habitId && habit.userId == userId);
+    habits.removeWhere(
+      (habit) => habit.id == habitId && habit.userId == userId,
+    );
     logs.removeWhere((log) => log.habitId == habitId && log.userId == userId);
     await _writeHabits(habits);
     await _writeLogs(logs);
@@ -172,7 +175,9 @@ class LocalDataSource implements HabitDataSource {
   Future<void> updateFcmToken(String userId, String? token) async {
     final user = await getUser(userId);
     if (user == null) return;
-    await upsertUser(user.copyWith(fcmToken: token, fcmTokenCleared: token == null));
+    await upsertUser(
+      user.copyWith(fcmToken: token, fcmTokenCleared: token == null),
+    );
   }
 
   @override
@@ -183,7 +188,9 @@ class LocalDataSource implements HabitDataSource {
     final users = await _store.readMap(_usersKey);
     await _writeHabits(habits.where((item) => item.userId != userId).toList());
     await _writeLogs(logs.where((item) => item.userId != userId).toList());
-    await _writeAchievements(achievements.where((item) => item.userId != userId).toList());
+    await _writeAchievements(
+      achievements.where((item) => item.userId != userId).toList(),
+    );
     users.remove(userId);
     await _store.writeMap(_usersKey, users);
     await _emitUser(userId);
@@ -201,19 +208,30 @@ class LocalDataSource implements HabitDataSource {
   }
 
   Future<List<Achievement>> _readAchievements() async {
-    return (await _store.readList(_achievementsKey)).map(Achievement.fromJson).toList();
+    return (await _store.readList(
+      _achievementsKey,
+    )).map(Achievement.fromJson).toList();
   }
 
   Future<void> _writeHabits(List<Habit> items) {
-    return _store.writeList(_habitsKey, items.map((item) => item.toJson()).toList());
+    return _store.writeList(
+      _habitsKey,
+      items.map((item) => item.toJson()).toList(),
+    );
   }
 
   Future<void> _writeLogs(List<HabitLog> items) {
-    return _store.writeList(_logsKey, items.map((item) => item.toJson()).toList());
+    return _store.writeList(
+      _logsKey,
+      items.map((item) => item.toJson()).toList(),
+    );
   }
 
   Future<void> _writeAchievements(List<Achievement> items) {
-    return _store.writeList(_achievementsKey, items.map((item) => item.toJson()).toList());
+    return _store.writeList(
+      _achievementsKey,
+      items.map((item) => item.toJson()).toList(),
+    );
   }
 
   Future<void> _emitUser(String userId) async {
@@ -237,12 +255,15 @@ class LocalDataSource implements HabitDataSource {
   Future<void> _emitAchievements(String userId) async {
     final controller = _achievementControllers[userId];
     if (controller == null || !controller.hasListener) return;
-    controller.add((await _readAchievements())
-        .where((item) => item.userId == userId)
-        .toList()
-      ..sort((a, b) => b.unlockedAt.compareTo(a.unlockedAt)));
+    controller.add(
+      (await _readAchievements())
+          .where((item) => item.userId == userId)
+          .toList()
+        ..sort((a, b) => b.unlockedAt.compareTo(a.unlockedAt)),
+    );
   }
 
-  String _newId() => DateTime.now().microsecondsSinceEpoch.toString() +
+  String _newId() =>
+      DateTime.now().microsecondsSinceEpoch.toString() +
       DateTime.now().millisecondsSinceEpoch.remainder(100000).toString();
 }

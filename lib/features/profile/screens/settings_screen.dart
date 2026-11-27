@@ -44,9 +44,11 @@ class SettingsScreen extends ConsumerWidget {
           100,
         ),
         children: <Widget>[
-          if (!AppConfig.useFirebase)
-            _LocalModeBanner(),
-          SectionHeader(title: 'Appearance', subtitle: 'Make HabitBloom feel like yours'),
+          if (!AppConfig.useFirebase) _LocalModeBanner(),
+          SectionHeader(
+            title: 'Appearance',
+            subtitle: 'Make HabitBloom feel like yours',
+          ),
           const SizedBox(height: AppSpacing.md),
           AppCard(
             padding: const EdgeInsets.all(AppSpacing.md),
@@ -68,7 +70,10 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.xxl),
-          SectionHeader(title: 'Notifications', subtitle: 'Gentle reminders, never spam'),
+          SectionHeader(
+            title: 'Notifications',
+            subtitle: 'Gentle reminders, never spam',
+          ),
           const SizedBox(height: AppSpacing.md),
           AppCard(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
@@ -115,7 +120,9 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 Divider(
                   height: 1,
-                  color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.15),
+                  color: Theme.of(
+                    context,
+                  ).colorScheme.outline.withValues(alpha: 0.15),
                 ),
                 ListTile(
                   leading: const Icon(Icons.info_outline_rounded),
@@ -134,13 +141,16 @@ class SettingsScreen extends ConsumerWidget {
                     final confirmed = await showAppConfirmation(
                       context: context,
                       title: 'Delete account?',
-                      body: 'This permanently removes your habits, history and achievements. '
+                      body:
+                          'This permanently removes your habits, history and achievements. '
                           'This cannot be undone.',
                       confirmLabel: 'Delete everything',
                       destructive: true,
                     );
                     if (!confirmed || !context.mounted) return;
-                    await ref.read(authControllerProvider.notifier).deleteAccount();
+                    await ref
+                        .read(authControllerProvider.notifier)
+                        .deleteAccount();
                   },
             icon: const Icon(Icons.delete_forever_outlined, color: Colors.red),
             label: const Text(
@@ -208,7 +218,8 @@ class _ChangePasswordCard extends ConsumerStatefulWidget {
   final bool authLoading;
 
   @override
-  ConsumerState<_ChangePasswordCard> createState() => _ChangePasswordCardState();
+  ConsumerState<_ChangePasswordCard> createState() =>
+      _ChangePasswordCardState();
 }
 
 class _ChangePasswordCardState extends ConsumerState<_ChangePasswordCard> {
@@ -242,10 +253,13 @@ class _ChangePasswordCardState extends ConsumerState<_ChangePasswordCard> {
             expanded: false,
             loading: _sending || widget.authLoading,
             onPressed: () async {
-              final error = Validators.validateOrThrow(Validators.email(_controller.text));
+              final error = Validators.validateOrThrow(
+                Validators.email(_controller.text),
+              );
               if (error != null) {
-                ScaffoldMessenger.of(context)
-                    .showSnackBar(SnackBar(content: Text(error)));
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text(error)));
                 return;
               }
               final messenger = ScaffoldMessenger.of(context);

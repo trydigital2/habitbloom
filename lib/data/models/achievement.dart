@@ -148,13 +148,21 @@ class Achievement {
   }
 
   factory Achievement.fromJson(Map<String, dynamic> json) {
-    final type = AchievementType.from((json['achievementType'] ?? json['type'] ?? '').toString());
+    final type = AchievementType.from(
+      (json['achievementType'] ?? json['type'] ?? '').toString(),
+    );
     final definition = Achievement.definition(type);
     return Achievement(
-      id: (json['id'] ?? json['achievementId'] ?? "${json['userId']}_${type.value}") as String,
+      id:
+          (json['id'] ??
+                  json['achievementId'] ??
+                  "${json['userId']}_${type.value}")
+              as String,
       userId: (json['userId'] ?? '') as String,
       type: type,
-      unlockedAt: DateTime.tryParse((json['unlockedAt'] ?? '').toString()) ?? DateTime.now(),
+      unlockedAt:
+          DateTime.tryParse((json['unlockedAt'] ?? '').toString()) ??
+          DateTime.now(),
       title: (json['title'] ?? definition.title) as String,
       description: (json['description'] ?? definition.description) as String,
       icon: (json['icon'] ?? definition.icon) as String,

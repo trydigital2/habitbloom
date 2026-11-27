@@ -27,12 +27,15 @@ class AchievementsScreen extends ConsumerWidget {
     });
 
     if (achievementsAsync.isLoading) {
-      return const Scaffold(body: AppLoading(message: 'Gathering your trophies...'));
+      return const Scaffold(
+        body: AppLoading(message: 'Gathering your trophies...'),
+      );
     }
     if (achievementsAsync.hasError) {
       return Scaffold(
         body: AppError(
-          message: achievementsAsync.error?.toString() ?? AppStrings.somethingWrong,
+          message:
+              achievementsAsync.error?.toString() ?? AppStrings.somethingWrong,
           onRetry: () => ref.invalidate(achievementsProvider),
         ),
       );
@@ -73,12 +76,17 @@ class AchievementsScreen extends ConsumerWidget {
               children: <Widget>[
                 Row(
                   children: <Widget>[
-                    const Icon(Icons.emoji_events_rounded, size: 34, color: Colors.white),
+                    const Icon(
+                      Icons.emoji_events_rounded,
+                      size: 34,
+                      color: Colors.white,
+                    ),
                     const SizedBox(width: AppSpacing.md),
                     Expanded(
                       child: Text(
                         '${unlocked.length} of $total unlocked',
-                        style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                        style: Theme.of(context).textTheme.headlineSmall
+                            ?.copyWith(
                               color: Colors.white,
                               fontWeight: FontWeight.w800,
                             ),
@@ -86,7 +94,11 @@ class AchievementsScreen extends ConsumerWidget {
                     ),
                     Text(
                       '${(progress * 100).round()}%',
-                      style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w800),
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 24,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
                   ],
                 ),
@@ -97,15 +109,17 @@ class AchievementsScreen extends ConsumerWidget {
                     value: progress,
                     minHeight: 10,
                     backgroundColor: Colors.white.withValues(alpha: 0.25),
-                    valueColor: const AlwaysStoppedAnimation<Color>(Colors.white),
+                    valueColor: const AlwaysStoppedAnimation<Color>(
+                      Colors.white,
+                    ),
                   ),
                 ),
                 const SizedBox(height: AppSpacing.md),
                 Text(
                   'Small steps grow into a garden. Keep going!',
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: Colors.white.withValues(alpha: 0.9),
-                      ),
+                    color: Colors.white.withValues(alpha: 0.9),
+                  ),
                 ),
               ],
             ),
@@ -120,7 +134,8 @@ class AchievementsScreen extends ConsumerWidget {
                 expanded: false,
                 icon: Icons.refresh_rounded,
                 loading: controller.loading,
-                onPressed: () => ref.read(achievementControllerProvider.notifier).evaluate(),
+                onPressed: () =>
+                    ref.read(achievementControllerProvider.notifier).evaluate(),
               ),
             ],
           ),
@@ -207,7 +222,9 @@ class _AchievementCard extends StatelessWidget {
             child: Icon(
               definition.iconData,
               size: 30,
-              color: unlocked ? color : theme.colorScheme.onSurface.withValues(alpha: 0.3),
+              color: unlocked
+                  ? color
+                  : theme.colorScheme.onSurface.withValues(alpha: 0.3),
             ),
           ),
           const SizedBox(height: AppSpacing.md),
@@ -217,7 +234,9 @@ class _AchievementCard extends StatelessWidget {
             maxLines: 2,
             style: theme.textTheme.titleSmall?.copyWith(
               fontWeight: FontWeight.w800,
-              color: unlocked ? null : theme.colorScheme.onSurface.withValues(alpha: 0.45),
+              color: unlocked
+                  ? null
+                  : theme.colorScheme.onSurface.withValues(alpha: 0.45),
             ),
           ),
           const SizedBox(height: AppSpacing.xs),
@@ -227,7 +246,9 @@ class _AchievementCard extends StatelessWidget {
             maxLines: 3,
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurface.withValues(alpha: unlocked ? 0.62 : 0.35),
+              color: theme.colorScheme.onSurface.withValues(
+                alpha: unlocked ? 0.62 : 0.35,
+              ),
             ),
           ),
           if (unlocked) ...<Widget>[

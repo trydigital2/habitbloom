@@ -51,8 +51,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     final destination = user == null
         ? '/login'
         : user.onboardingComplete
-            ? '/home'
-            : '/onboarding';
+        ? '/home'
+        : '/onboarding';
     unawaited(_go(destination));
   }
 
@@ -68,7 +68,10 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
       if (previous?.isLoading == true && !next.isLoading) _navigate();
     });
 
-    final scale = CurvedAnimation(parent: _controller, curve: Curves.easeOutBack);
+    final scale = CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeOutBack,
+    );
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(

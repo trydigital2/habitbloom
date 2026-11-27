@@ -95,7 +95,10 @@ class FirestoreDataSource implements HabitDataSource {
       await reference.set(habit.copyWith(id: reference.id).toJson());
       return reference.id;
     } catch (error) {
-      throw StorageException('Could not save the habit', code: error.toString());
+      throw StorageException(
+        'Could not save the habit',
+        code: error.toString(),
+      );
     }
   }
 
@@ -104,7 +107,10 @@ class FirestoreDataSource implements HabitDataSource {
     try {
       await _habits.doc(habit.id).set(habit.toJson(), SetOptions(merge: true));
     } catch (error) {
-      throw StorageException('Could not update the habit', code: error.toString());
+      throw StorageException(
+        'Could not update the habit',
+        code: error.toString(),
+      );
     }
   }
 
@@ -122,7 +128,10 @@ class FirestoreDataSource implements HabitDataSource {
       }
       await batch.commit();
     } catch (error) {
-      throw StorageException('Could not delete the habit', code: error.toString());
+      throw StorageException(
+        'Could not delete the habit',
+        code: error.toString(),
+      );
     }
   }
 
@@ -131,7 +140,10 @@ class FirestoreDataSource implements HabitDataSource {
     try {
       await _logs.doc(log.id).set(log.toJson(), SetOptions(merge: true));
     } catch (error) {
-      throw StorageException('Could not save your progress', code: error.toString());
+      throw StorageException(
+        'Could not save your progress',
+        code: error.toString(),
+      );
     }
   }
 
@@ -140,7 +152,10 @@ class FirestoreDataSource implements HabitDataSource {
     try {
       await _logs.doc(logId).delete();
     } catch (error) {
-      throw StorageException('Could not undo your progress', code: error.toString());
+      throw StorageException(
+        'Could not undo your progress',
+        code: error.toString(),
+      );
     }
   }
 
@@ -151,7 +166,10 @@ class FirestoreDataSource implements HabitDataSource {
           .doc(achievement.id)
           .set(achievement.toJson(), SetOptions(merge: true));
     } catch (error) {
-      throw StorageException('Could not unlock the achievement', code: error.toString());
+      throw StorageException(
+        'Could not unlock the achievement',
+        code: error.toString(),
+      );
     }
   }
 
@@ -168,16 +186,24 @@ class FirestoreDataSource implements HabitDataSource {
     try {
       await _users.doc(user.id).set(user.toJson(), SetOptions(merge: true));
     } catch (error) {
-      throw StorageException('Could not save your profile', code: error.toString());
+      throw StorageException(
+        'Could not save your profile',
+        code: error.toString(),
+      );
     }
   }
 
   @override
   Future<void> updateFcmToken(String userId, String? token) async {
     try {
-      await _users.doc(userId).set(<String, dynamic>{'fcmToken': token}, SetOptions(merge: true));
+      await _users.doc(userId).set(<String, dynamic>{
+        'fcmToken': token,
+      }, SetOptions(merge: true));
     } catch (error) {
-      throw StorageException('Could not update notification settings', code: error.toString());
+      throw StorageException(
+        'Could not update notification settings',
+        code: error.toString(),
+      );
     }
   }
 
@@ -186,7 +212,9 @@ class FirestoreDataSource implements HabitDataSource {
     try {
       final habitDocs = await _habits.where('userId', isEqualTo: userId).get();
       final logDocs = await _logs.where('userId', isEqualTo: userId).get();
-      final achievementDocs = await _achievements.where('userId', isEqualTo: userId).get();
+      final achievementDocs = await _achievements
+          .where('userId', isEqualTo: userId)
+          .get();
       final docs = <DocumentReference<Map<String, dynamic>>>[
         _users.doc(userId),
         ...habitDocs.docs.map((doc) => doc.reference),
@@ -201,27 +229,40 @@ class FirestoreDataSource implements HabitDataSource {
         await batch.commit();
       }
     } catch (error) {
-      throw StorageException('Could not delete your data', code: error.toString());
+      throw StorageException(
+        'Could not delete your data',
+        code: error.toString(),
+      );
     }
   }
 
   List<Habit> _mapHabits(QuerySnapshot<Map<String, dynamic>> snapshot) {
     return snapshot.docs
-        .map((doc) => Habit.fromJson(doc.data()..putIfAbsent('id', () => doc.id)))
+        .map(
+          (doc) => Habit.fromJson(doc.data()..putIfAbsent('id', () => doc.id)),
+        )
         .toList()
       ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
   }
 
   List<HabitLog> _mapLogs(QuerySnapshot<Map<String, dynamic>> snapshot) {
     return snapshot.docs
-        .map((doc) => HabitLog.fromJson(doc.data()..putIfAbsent('id', () => doc.id)))
+        .map(
+          (doc) =>
+              HabitLog.fromJson(doc.data()..putIfAbsent('id', () => doc.id)),
+        )
         .toList()
       ..sort((a, b) => a.completionDate.compareTo(b.completionDate));
   }
 
-  List<Achievement> _mapAchievements(QuerySnapshot<Map<String, dynamic>> snapshot) {
+  List<Achievement> _mapAchievements(
+    QuerySnapshot<Map<String, dynamic>> snapshot,
+  ) {
     return snapshot.docs
-        .map((doc) => Achievement.fromJson(doc.data()..putIfAbsent('id', () => doc.id)))
+        .map(
+          (doc) =>
+              Achievement.fromJson(doc.data()..putIfAbsent('id', () => doc.id)),
+        )
         .toList()
       ..sort((a, b) => b.unlockedAt.compareTo(a.unlockedAt));
   }

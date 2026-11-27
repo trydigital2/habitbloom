@@ -30,31 +30,111 @@ class HabitCategoryInfo {
 
 class HabitCatalog {
   static const List<HabitCategoryInfo> categories = <HabitCategoryInfo>[
-    HabitCategoryInfo(key: 'health', label: 'Health', icon: Icons.favorite_rounded, color: Color(0xFFE78C8C)),
-    HabitCategoryInfo(key: 'fitness', label: 'Fitness', icon: Icons.fitness_center_rounded, color: Color(0xFF4CAF78)),
-    HabitCategoryInfo(key: 'mindfulness', label: 'Mindfulness', icon: Icons.self_improvement_rounded, color: Color(0xFF9B8CE8)),
-    HabitCategoryInfo(key: 'learning', label: 'Learning', icon: Icons.menu_book_rounded, color: Color(0xFF7C9EE8)),
-    HabitCategoryInfo(key: 'productivity', label: 'Productivity', icon: Icons.bolt_rounded, color: Color(0xFFF2C879)),
-    HabitCategoryInfo(key: 'social', label: 'Social', icon: Icons.people_alt_rounded, color: Color(0xFF4FB8C4)),
-    HabitCategoryInfo(key: 'finance', label: 'Finance', icon: Icons.savings_rounded, color: Color(0xFF8CAE63)),
-    HabitCategoryInfo(key: 'other', label: 'Other', icon: Icons.auto_awesome_rounded, color: Color(0xFFE68E5B)),
+    HabitCategoryInfo(
+      key: 'health',
+      label: 'Health',
+      icon: Icons.favorite_rounded,
+      color: Color(0xFFE78C8C),
+    ),
+    HabitCategoryInfo(
+      key: 'fitness',
+      label: 'Fitness',
+      icon: Icons.fitness_center_rounded,
+      color: Color(0xFF4CAF78),
+    ),
+    HabitCategoryInfo(
+      key: 'mindfulness',
+      label: 'Mindfulness',
+      icon: Icons.self_improvement_rounded,
+      color: Color(0xFF9B8CE8),
+    ),
+    HabitCategoryInfo(
+      key: 'learning',
+      label: 'Learning',
+      icon: Icons.menu_book_rounded,
+      color: Color(0xFF7C9EE8),
+    ),
+    HabitCategoryInfo(
+      key: 'productivity',
+      label: 'Productivity',
+      icon: Icons.bolt_rounded,
+      color: Color(0xFFF2C879),
+    ),
+    HabitCategoryInfo(
+      key: 'social',
+      label: 'Social',
+      icon: Icons.people_alt_rounded,
+      color: Color(0xFF4FB8C4),
+    ),
+    HabitCategoryInfo(
+      key: 'finance',
+      label: 'Finance',
+      icon: Icons.savings_rounded,
+      color: Color(0xFF8CAE63),
+    ),
+    HabitCategoryInfo(
+      key: 'other',
+      label: 'Other',
+      icon: Icons.auto_awesome_rounded,
+      color: Color(0xFFE68E5B),
+    ),
   ];
 
   static const List<HabitIconOption> icons = <HabitIconOption>[
-    HabitIconOption(key: 'water', label: 'Water', icon: Icons.local_drink_rounded),
+    HabitIconOption(
+      key: 'water',
+      label: 'Water',
+      icon: Icons.local_drink_rounded,
+    ),
     HabitIconOption(key: 'book', label: 'Read', icon: Icons.menu_book_rounded),
-    HabitIconOption(key: 'run', label: 'Exercise', icon: Icons.directions_run_rounded),
-    HabitIconOption(key: 'meditate', label: 'Meditate', icon: Icons.self_improvement_rounded),
+    HabitIconOption(
+      key: 'run',
+      label: 'Exercise',
+      icon: Icons.directions_run_rounded,
+    ),
+    HabitIconOption(
+      key: 'meditate',
+      label: 'Meditate',
+      icon: Icons.self_improvement_rounded,
+    ),
     HabitIconOption(key: 'sleep', label: 'Sleep', icon: Icons.bedtime_rounded),
-    HabitIconOption(key: 'journal', label: 'Journal', icon: Icons.edit_note_rounded),
+    HabitIconOption(
+      key: 'journal',
+      label: 'Journal',
+      icon: Icons.edit_note_rounded,
+    ),
     HabitIconOption(key: 'sun', label: 'Morning', icon: Icons.wb_sunny_rounded),
     HabitIconOption(key: 'code', label: 'Practice', icon: Icons.code_rounded),
-    HabitIconOption(key: 'language', label: 'Language', icon: Icons.translate_rounded),
-    HabitIconOption(key: 'music', label: 'Music', icon: Icons.music_note_rounded),
-    HabitIconOption(key: 'healthy', label: 'Healthy food', icon: Icons.eco_rounded),
-    HabitIconOption(key: 'heart', label: 'Gratitude', icon: Icons.favorite_rounded),
-    HabitIconOption(key: 'walk', label: 'Walk', icon: Icons.directions_walk_rounded),
-    HabitIconOption(key: 'clean', label: 'Tidy', icon: Icons.cleaning_services_rounded),
+    HabitIconOption(
+      key: 'language',
+      label: 'Language',
+      icon: Icons.translate_rounded,
+    ),
+    HabitIconOption(
+      key: 'music',
+      label: 'Music',
+      icon: Icons.music_note_rounded,
+    ),
+    HabitIconOption(
+      key: 'healthy',
+      label: 'Healthy food',
+      icon: Icons.eco_rounded,
+    ),
+    HabitIconOption(
+      key: 'heart',
+      label: 'Gratitude',
+      icon: Icons.favorite_rounded,
+    ),
+    HabitIconOption(
+      key: 'walk',
+      label: 'Walk',
+      icon: Icons.directions_walk_rounded,
+    ),
+    HabitIconOption(
+      key: 'clean',
+      label: 'Tidy',
+      icon: Icons.cleaning_services_rounded,
+    ),
     HabitIconOption(key: 'money', label: 'Save', icon: Icons.savings_rounded),
     HabitIconOption(key: 'star', label: 'Custom', icon: Icons.star_rounded),
   ];
@@ -91,4 +171,5 @@ class HabitCatalog {
   }
 }
 
-Color resolveHabitColor(int value) => value == 0 ? AppColors.primary : AppColors.habitColor(value);
+Color resolveHabitColor(int value) =>
+    value == 0 ? AppColors.primary : AppColors.habitColor(value);

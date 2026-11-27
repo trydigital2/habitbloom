@@ -14,7 +14,9 @@ class StatsCalculator {
     final activeHabits = habits.where((habit) => habit.isActive).toList();
     final completionMap = <String, Set<String>>{};
     for (final log in logs.where((log) => log.isCompleted)) {
-      completionMap.putIfAbsent(log.habitId, () => <String>{}).add(log.completionDate);
+      completionMap
+          .putIfAbsent(log.habitId, () => <String>{})
+          .add(log.completionDate);
     }
 
     final days = DateUtilsX.lastNDays(30, end: reference);
@@ -24,11 +26,16 @@ class StatsCalculator {
       for (final habit in activeHabits) {
         if (!habit.isScheduledOn(day)) continue;
         scheduled++;
-        if (completionMap[habit.id]?.contains(DateUtilsX.dateKey(day)) ?? false) {
+        if (completionMap[habit.id]?.contains(DateUtilsX.dateKey(day)) ??
+            false) {
           completed++;
         }
       }
-      return DailyProgress(date: day, scheduled: scheduled, completed: completed);
+      return DailyProgress(
+        date: day,
+        scheduled: scheduled,
+        completed: completed,
+      );
     }).toList();
 
     final insights = activeHabits.map((habit) {
@@ -55,23 +62,35 @@ class StatsCalculator {
         completionRate: scheduledDays == 0 ? 0 : completedDays / scheduledDays,
         totalCompletions: completions.length,
         missedDays: scheduledDays - completedDays,
-        lastCompleted: StreakCalculator.lastCompletion(completionDates: completions),
+        lastCompleted: StreakCalculator.lastCompletion(
+          completionDates: completions,
+        ),
       );
     }).toList();
 
-    final totalScheduled = daily.fold<int>(0, (sum, item) => sum + item.scheduled);
-    final totalCompletedDaily = daily.fold<int>(0, (sum, item) => sum + item.completed);
-    final overallRate = totalScheduled == 0 ? 0.0 : totalCompletedDaily / totalScheduled;
+    final totalScheduled = daily.fold<int>(
+      0,
+      (sum, item) => sum + item.scheduled,
+    );
+    final totalCompletedDaily = daily.fold<int>(
+      0,
+      (sum, item) => sum + item.completed,
+    );
+    final overallRate = totalScheduled == 0
+        ? 0.0
+        : totalCompletedDaily / totalScheduled;
     final weekly = daily.sublist(daily.length >= 7 ? daily.length - 7 : 0);
     final weeklyAverage = weekly.isEmpty
         ? 0.0
-        : weekly.fold<double>(0, (sum, item) => sum + item.rate) / weekly.length;
+        : weekly.fold<double>(0, (sum, item) => sum + item.rate) /
+              weekly.length;
     var longest = 0;
     for (final insight in insights) {
       if (insight.longestStreak > longest) longest = insight.longestStreak;
     }
     final streakScore = (longest > 30 ? 30 : longest) / 30;
-    final consistencyScore = (overallRate * 0.5 + weeklyAverage * 0.3 + streakScore * 0.2) * 100;
+    final consistencyScore =
+        (overallRate * 0.5 + weeklyAverage * 0.3 + streakScore * 0.2) * 100;
 
     final best = List<HabitInsight>.from(insights)
       ..sort((a, b) {
@@ -91,8 +110,14 @@ class StatsCalculator {
       activeHabits: activeHabits.length,
       overallCompletionRate: overallRate,
       consistencyScore: consistencyScore.clamp(0, 100).toDouble(),
-      bestHabits: best.where((item) => item.totalCompletions > 0).take(3).toList(),
-      missedHabits: missed.where((item) => item.missedDays > 0).take(3).toList(),
+      bestHabits: best
+          .where((item) => item.totalCompletions > 0)
+          .take(3)
+          .toList(),
+      missedHabits: missed
+          .where((item) => item.missedDays > 0)
+          .take(3)
+          .toList(),
     );
   }
 }

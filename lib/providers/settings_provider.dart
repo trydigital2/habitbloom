@@ -13,8 +13,8 @@ import 'mutation_state.dart';
 
 final themeControllerProvider =
     StateNotifierProvider<ThemeController, ThemeMode>((ref) {
-  return ThemeController(ref, ref.read(settingsRepositoryProvider));
-});
+      return ThemeController(ref, ref.read(settingsRepositoryProvider));
+    });
 
 class ThemeController extends StateNotifier<ThemeMode> {
   ThemeController(this._ref, this._settings) : super(ThemeMode.system) {
@@ -52,7 +52,9 @@ class ThemeController extends StateNotifier<ThemeMode> {
       ThemeMode.system => 'system',
     };
     if (user.themeMode != value) {
-      await _ref.read(authRepositoryProvider).updateUser(user.copyWith(themeMode: value));
+      await _ref
+          .read(authRepositoryProvider)
+          .updateUser(user.copyWith(themeMode: value));
       _ref.invalidate(userProfileProvider);
     }
   }
@@ -68,8 +70,8 @@ class ThemeController extends StateNotifier<ThemeMode> {
 
 final notificationControllerProvider =
     StateNotifierProvider<NotificationController, MutationState>((ref) {
-  return NotificationController(ref);
-});
+      return NotificationController(ref);
+    });
 
 class NotificationController extends StateNotifier<MutationState> {
   NotificationController(this._ref) : super(MutationState.initial);
@@ -90,7 +92,9 @@ class NotificationController extends StateNotifier<MutationState> {
           .read(notificationServiceProvider)
           .syncReminders(habits, enabled: enabled);
       if (enabled) await _initializeFcm(user.id);
-      state = MutationState(message: enabled ? 'Reminders enabled' : 'Reminders disabled');
+      state = MutationState(
+        message: enabled ? 'Reminders enabled' : 'Reminders disabled',
+      );
       return true;
     } catch (error) {
       state = MutationState(error: error.toString());
@@ -101,7 +105,9 @@ class NotificationController extends StateNotifier<MutationState> {
   Future<void> sendTestNotification() async {
     state = const MutationState(loading: true);
     try {
-      await _ref.read(notificationServiceProvider).showInstantNotification(
+      await _ref
+          .read(notificationServiceProvider)
+          .showInstantNotification(
             title: 'HabitBloom reminder',
             body: 'This is how your habit reminders will look.',
           );

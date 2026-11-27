@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/constants/app_spacing.dart';
+
 Future<bool> showAppConfirmation({
   required BuildContext context,
   required String title,
@@ -28,7 +29,9 @@ Future<bool> showAppConfirmation({
           ),
           FilledButton(
             style: destructive
-                ? FilledButton.styleFrom(backgroundColor: theme.colorScheme.error)
+                ? FilledButton.styleFrom(
+                    backgroundColor: theme.colorScheme.error,
+                  )
                 : null,
             onPressed: () => Navigator.pop(context, true),
             child: Text(confirmLabel),
@@ -40,7 +43,11 @@ Future<bool> showAppConfirmation({
   return result ?? false;
 }
 
-void showMutationFeedback(BuildContext context, String? error, String? message) {
+void showMutationFeedback(
+  BuildContext context,
+  String? error,
+  String? message,
+) {
   if (error != null) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()

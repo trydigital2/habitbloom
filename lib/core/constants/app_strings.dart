@@ -38,20 +38,26 @@ class AppStrings {
   static const String active = 'Active';
   static const String paused = 'Paused';
   static const String noHabitsTitle = 'Start with one small habit';
-  static const String noHabitsBody = 'Great routines begin with a single step. Add your first habit to begin your bloom.';
+  static const String noHabitsBody =
+      'Great routines begin with a single step. Add your first habit to begin your bloom.';
   static const String noHabitsToday = 'Nothing scheduled today';
-  static const String noHabitsTodayBody = 'Enjoy the breathing room or add a new habit to nurture.';
+  static const String noHabitsTodayBody =
+      'Enjoy the breathing room or add a new habit to nurture.';
   static const String noLogsTitle = 'No history yet';
-  static const String noLogsBody = 'Complete a habit to start building your streak.';
+  static const String noLogsBody =
+      'Complete a habit to start building your streak.';
   static const String deleteHabitTitle = 'Delete this habit?';
-  static const String deleteHabitBody = 'This removes the habit and its completion history. This cannot be undone.';
+  static const String deleteHabitBody =
+      'This removes the habit and its completion history. This cannot be undone.';
   static const String deleteAccountTitle = 'Delete your account?';
-  static const String deleteAccountBody = 'Your habits, logs, and achievements will be permanently removed.';
+  static const String deleteAccountBody =
+      'Your habits, logs, and achievements will be permanently removed.';
   static const String areYouSure = 'Are you sure?';
   static const String tryAgain = 'Try again';
   static const String somethingWrong = 'Something went wrong';
   static const String offlineMode = 'Local mode';
-  static const String offlineModeBody = 'Your data is stored securely on this device. Configure Firebase to sync across devices.';
+  static const String offlineModeBody =
+      'Your data is stored securely on this device. Configure Firebase to sync across devices.';
   static const String aboutBody =
       'HabitBloom helps you build positive routines with gentle reminders, mindful tracking, and encouraging progress insights.';
   static const String privacyBody =

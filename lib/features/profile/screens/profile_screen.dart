@@ -78,23 +78,27 @@ class ProfileScreen extends ConsumerWidget {
           Text(
             user.name,
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.w800,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
             user.email,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.62),
-                ),
+              color: Theme.of(
+                context,
+              ).colorScheme.onSurface.withValues(alpha: 0.62),
+            ),
           ),
           const SizedBox(height: AppSpacing.sm),
           Center(
             child: Chip(
               avatar: const Icon(Icons.calendar_month_rounded, size: 15),
-              label: Text('Growing since ${DateUtilsX.formatMonthYear(user.createdAt)}'),
+              label: Text(
+                'Growing since ${DateUtilsX.formatMonthYear(user.createdAt)}',
+              ),
             ),
           ),
           const SizedBox(height: AppSpacing.xxl),
@@ -198,9 +202,9 @@ class ProfileScreen extends ConsumerWidget {
   }
 
   Widget _divider(BuildContext context) => Divider(
-        height: 1,
-        color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.15),
-      );
+    height: 1,
+    color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.15),
+  );
 
   String _themeLabel(ThemeMode mode) {
     switch (mode) {
@@ -213,7 +217,11 @@ class ProfileScreen extends ConsumerWidget {
     }
   }
 
-  Future<void> _editName(BuildContext context, WidgetRef ref, AppUser user) async {
+  Future<void> _editName(
+    BuildContext context,
+    WidgetRef ref,
+    AppUser user,
+  ) async {
     final controller = TextEditingController(text: user.name);
     final result = await showDialog<String>(
       context: context,
@@ -257,10 +265,9 @@ class ProfileScreen extends ConsumerWidget {
       maxHeight: 640,
     );
     if (file == null) return;
-    final url = await ref.read(profileImageServiceProvider).upload(
-          userId: user.id,
-          file: file,
-        );
+    final url = await ref
+        .read(profileImageServiceProvider)
+        .upload(userId: user.id, file: file);
     await ref
         .read(authControllerProvider.notifier)
         .updateUser(user.copyWith(profileImage: url));

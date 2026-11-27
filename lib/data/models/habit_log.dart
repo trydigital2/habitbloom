@@ -49,7 +49,9 @@ class HabitLog {
       userId: (json['userId'] ?? '') as String,
       completionDate: (json['completionDate'] ?? '') as String,
       isCompleted: json['isCompleted'] as bool? ?? true,
-      completedAt: DateTime.tryParse((json['completedAt'] ?? '').toString()) ?? DateTime.now(),
+      completedAt:
+          DateTime.tryParse((json['completedAt'] ?? '').toString()) ??
+          DateTime.now(),
     );
   }
 

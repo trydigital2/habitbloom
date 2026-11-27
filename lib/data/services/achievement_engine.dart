@@ -18,12 +18,15 @@ class AchievementEngine {
     final activeHabits = habits.where((habit) => habit.isActive).toList();
 
     if (habits.isNotEmpty) candidates.add(AchievementType.firstHabit);
-    if (logs.any((log) => log.isCompleted)) candidates.add(AchievementType.firstCompletion);
+    if (logs.any((log) => log.isCompleted))
+      candidates.add(AchievementType.firstCompletion);
     if (activeHabits.length >= 10) candidates.add(AchievementType.tenHabits);
 
     final completionMap = <String, Set<String>>{};
     for (final log in logs.where((log) => log.isCompleted)) {
-      completionMap.putIfAbsent(log.habitId, () => <String>{}).add(log.completionDate);
+      completionMap
+          .putIfAbsent(log.habitId, () => <String>{})
+          .add(log.completionDate);
     }
     var longestStreak = 0;
     for (final habit in activeHabits) {
@@ -56,12 +59,16 @@ class AchievementEngine {
       candidates.add(AchievementType.consistency);
     }
     if (stats.weekly.length == 7 &&
-        stats.weekly.every((day) => day.scheduled > 0 && day.completed == day.scheduled)) {
+        stats.weekly.every(
+          (day) => day.scheduled > 0 && day.completed == day.scheduled,
+        )) {
       candidates.add(AchievementType.perfectWeek);
     }
 
     candidates.removeWhere(alreadyUnlocked.contains);
-    final order = Achievement.catalog.map((definition) => definition.type).toList();
+    final order = Achievement.catalog
+        .map((definition) => definition.type)
+        .toList();
     return order.where(candidates.contains).toList();
   }
 }

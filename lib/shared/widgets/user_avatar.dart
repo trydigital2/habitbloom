@@ -48,10 +48,16 @@ class UserAvatar extends StatelessWidget {
   }
 
   String _initials(String value) {
-    final parts = value.trim().split(RegExp(r'\s+')).where((part) => part.isNotEmpty).toList();
+    final parts = value
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((part) => part.isNotEmpty)
+        .toList();
     if (parts.isEmpty) return 'HB';
     if (parts.length == 1) {
-      return parts.first.substring(0, parts.first.length >= 2 ? 2 : parts.first.length).toUpperCase();
+      return parts.first
+          .substring(0, parts.first.length >= 2 ? 2 : parts.first.length)
+          .toUpperCase();
     }
     return '${parts.first[0]}${parts.last[0]}'.toUpperCase();
   }
@@ -85,7 +91,11 @@ class EditableAvatar extends StatelessWidget {
               customBorder: const CircleBorder(),
               child: const Padding(
                 padding: EdgeInsets.all(AppSpacing.sm),
-                child: Icon(Icons.camera_alt_rounded, size: 18, color: Colors.white),
+                child: Icon(
+                  Icons.camera_alt_rounded,
+                  size: 18,
+                  color: Colors.white,
+                ),
               ),
             ),
           ),

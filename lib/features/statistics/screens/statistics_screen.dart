@@ -32,7 +32,9 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
     final logsAsync = ref.watch(logsProvider);
 
     if (habitsAsync.isLoading || logsAsync.isLoading) {
-      return const Scaffold(body: AppLoading(message: 'Crunching your numbers...'));
+      return const Scaffold(
+        body: AppLoading(message: 'Crunching your numbers...'),
+      );
     }
     if (habitsAsync.hasError || logsAsync.hasError) {
       return Scaffold(
@@ -140,7 +142,9 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
                         child: Text(
                           'No activity in this range yet.',
                           style: theme.textTheme.bodyMedium?.copyWith(
-                            color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                            color: theme.colorScheme.onSurface.withValues(
+                              alpha: 0.6,
+                            ),
                           ),
                         ),
                       ),
@@ -172,7 +176,11 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
             if (stats.bestHabits.isEmpty)
               _EmptyHint(text: 'Complete a habit to see your best performers.')
             else
-              ...stats.bestHabits.take(5).map((insight) => _InsightRow(insight: insight, positive: true)),
+              ...stats.bestHabits
+                  .take(5)
+                  .map(
+                    (insight) => _InsightRow(insight: insight, positive: true),
+                  ),
             const SizedBox(height: AppSpacing.xxl),
             SectionHeader(
               title: 'Needs attention',
@@ -182,7 +190,11 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
             if (stats.missedHabits.isEmpty)
               _EmptyHint(text: 'Nothing needs attention right now. Great work!')
             else
-              ...stats.missedHabits.take(5).map((insight) => _InsightRow(insight: insight, positive: false)),
+              ...stats.missedHabits
+                  .take(5)
+                  .map(
+                    (insight) => _InsightRow(insight: insight, positive: false),
+                  ),
           ],
         ),
       ),
@@ -210,13 +222,19 @@ class _CompletionLineChart extends StatelessWidget {
           show: true,
           drawVerticalLine: false,
           getDrawingHorizontalLine: (value) => FlLine(
-            color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.12),
+            color: Theme.of(
+              context,
+            ).colorScheme.outline.withValues(alpha: 0.12),
           ),
         ),
         borderData: FlBorderData(show: false),
         titlesData: FlTitlesData(
-          topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-          rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+          topTitles: const AxisTitles(
+            sideTitles: SideTitles(showTitles: false),
+          ),
+          rightTitles: const AxisTitles(
+            sideTitles: SideTitles(showTitles: false),
+          ),
           leftTitles: AxisTitles(
             sideTitles: SideTitles(
               showTitles: true,
@@ -234,13 +252,17 @@ class _CompletionLineChart extends StatelessWidget {
               reservedSize: 28,
               getTitlesWidget: (value, meta) {
                 final index = value.round();
-                if (index < 0 || index >= data.length) return const SizedBox.shrink();
+                if (index < 0 || index >= data.length)
+                  return const SizedBox.shrink();
                 final label = data.length <= 7
                     ? HabitCatalog.weekdayLabel(data[index].date.weekday)
                     : '${data[index].date.day}';
                 return Padding(
                   padding: const EdgeInsets.only(top: 6),
-                  child: Text(label, style: Theme.of(context).textTheme.labelSmall),
+                  child: Text(
+                    label,
+                    style: Theme.of(context).textTheme.labelSmall,
+                  ),
                 );
               },
             ),
@@ -282,20 +304,32 @@ class _DailyBarChart extends StatelessWidget {
   Widget build(BuildContext context) {
     return BarChart(
       BarChartData(
-        maxY: data.fold<int>(1, (max, item) => item.completed > max ? item.completed : max) + 1,
+        maxY:
+            data.fold<int>(
+              1,
+              (max, item) => item.completed > max ? item.completed : max,
+            ) +
+            1,
         gridData: FlGridData(show: false),
         borderData: FlBorderData(show: false),
         titlesData: FlTitlesData(
-          topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-          rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-          leftTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+          topTitles: const AxisTitles(
+            sideTitles: SideTitles(showTitles: false),
+          ),
+          rightTitles: const AxisTitles(
+            sideTitles: SideTitles(showTitles: false),
+          ),
+          leftTitles: const AxisTitles(
+            sideTitles: SideTitles(showTitles: false),
+          ),
           bottomTitles: AxisTitles(
             sideTitles: SideTitles(
               showTitles: true,
               reservedSize: 30,
               getTitlesWidget: (value, meta) {
                 final index = value.round();
-                if (index < 0 || index >= data.length) return const SizedBox.shrink();
+                if (index < 0 || index >= data.length)
+                  return const SizedBox.shrink();
                 return Padding(
                   padding: const EdgeInsets.only(top: 6),
                   child: Text(
@@ -341,7 +375,10 @@ class _InsightRow extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: AppCard(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.md,
+          vertical: AppSpacing.sm,
+        ),
         child: ListTile(
           contentPadding: EdgeInsets.zero,
           leading: CircleAvatar(
@@ -360,7 +397,10 @@ class _InsightRow extends StatelessWidget {
           ),
           trailing: Text(
             '${(insight.completionRate * 100).round()}%',
-            style: theme.textTheme.titleMedium?.copyWith(color: color, fontWeight: FontWeight.w800),
+            style: theme.textTheme.titleMedium?.copyWith(
+              color: color,
+              fontWeight: FontWeight.w800,
+            ),
           ),
         ),
       ),
@@ -381,8 +421,10 @@ class _EmptyHint extends StatelessWidget {
         child: Text(
           text,
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
-              ),
+            color: Theme.of(
+              context,
+            ).colorScheme.onSurface.withValues(alpha: 0.6),
+          ),
           textAlign: TextAlign.center,
         ),
       ),

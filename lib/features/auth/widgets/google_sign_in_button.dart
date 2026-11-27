@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/constants/app_spacing.dart';
+
 class GoogleSignInButton extends StatelessWidget {
-  const GoogleSignInButton({super.key, required this.onPressed, this.loading = false});
+  const GoogleSignInButton({
+    super.key,
+    required this.onPressed,
+    this.loading = false,
+  });
 
   final VoidCallback onPressed;
   final bool loading;
@@ -27,7 +32,11 @@ class GoogleSignInButton extends StatelessWidget {
           : const Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
-                Icon(Icons.g_mobiledata_rounded, size: 28, color: Color(0xFF4285F4)),
+                Icon(
+                  Icons.g_mobiledata_rounded,
+                  size: 28,
+                  color: Color(0xFF4285F4),
+                ),
                 SizedBox(width: AppSpacing.sm),
                 Text('Continue with Google'),
               ],

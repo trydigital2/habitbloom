@@ -15,13 +15,20 @@ final habitsProvider = StreamProvider<List<Habit>>((ref) {
 });
 
 final activeHabitsProvider = Provider<List<Habit>>((ref) {
-  return ref.watch(habitsProvider).valueOrNull?.where((habit) => habit.isActive).toList() ??
+  return ref
+          .watch(habitsProvider)
+          .valueOrNull
+          ?.where((habit) => habit.isActive)
+          .toList() ??
       const <Habit>[];
 });
 
 final todaysHabitsProvider = Provider<List<Habit>>((ref) {
   final today = DateUtilsX.today();
-  return ref.watch(activeHabitsProvider).where((habit) => habit.isScheduledOn(today)).toList();
+  return ref
+      .watch(activeHabitsProvider)
+      .where((habit) => habit.isScheduledOn(today))
+      .toList();
 });
 
 final habitByIdProvider = Provider.family<Habit?, String>((ref, habitId) {
@@ -31,8 +38,8 @@ final habitByIdProvider = Provider.family<Habit?, String>((ref, habitId) {
 
 final habitControllerProvider =
     StateNotifierProvider<HabitController, MutationState>((ref) {
-  return HabitController(ref);
-});
+      return HabitController(ref);
+    });
 
 class HabitController extends StateNotifier<MutationState> {
   HabitController(this._ref) : super(MutationState.initial);
@@ -48,9 +55,9 @@ class HabitController extends StateNotifier<MutationState> {
       return false;
     }
     return _run(() async {
-      final saved = await _ref.read(habitRepositoryProvider).addHabit(
-            habit.copyWith(userId: current.id),
-          );
+      final saved = await _ref
+          .read(habitRepositoryProvider)
+          .addHabit(habit.copyWith(userId: current.id));
       await _syncReminders();
       await _ref.read(achievementControllerProvider.notifier).evaluate();
       return saved.id;
@@ -69,11 +76,9 @@ class HabitController extends StateNotifier<MutationState> {
     final user = _ref.read(currentUserProvider);
     if (user == null) return false;
     return _run(() async {
-      await _ref.read(habitRepositoryProvider).setActive(
-            habitId,
-            isActive: isActive,
-            userId: user.id,
-          );
+      await _ref
+          .read(habitRepositoryProvider)
+          .setActive(habitId, isActive: isActive, userId: user.id);
       await _syncReminders();
       return isActive ? 'Habit resumed' : 'Habit paused';
     });
@@ -83,19 +88,21 @@ class HabitController extends StateNotifier<MutationState> {
     final user = _ref.read(currentUserProvider);
     if (user == null) return false;
     return _run(() async {
-      await _ref.read(habitRepositoryProvider).deleteHabit(
-            habitId: habitId,
-            userId: user.id,
-          );
+      await _ref
+          .read(habitRepositoryProvider)
+          .deleteHabit(habitId: habitId, userId: user.id);
       await _syncReminders();
       return 'Habit deleted';
     });
   }
 
   Future<void> _syncReminders() async {
-    final enabled = _ref.read(userProfileProvider).value?.notificationsEnabled ?? true;
+    final enabled =
+        _ref.read(userProfileProvider).value?.notificationsEnabled ?? true;
     final habits = _ref.read(habitsProvider).valueOrNull ?? const <Habit>[];
-    await _ref.read(notificationServiceProvider).syncReminders(habits, enabled: enabled);
+    await _ref
+        .read(notificationServiceProvider)
+        .syncReminders(habits, enabled: enabled);
   }
 
   Future<bool> _run(Future<String> Function() action) async {

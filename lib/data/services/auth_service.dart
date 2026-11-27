@@ -15,7 +15,11 @@ abstract class AuthService {
   Stream<AppUser?> get authStateChanges;
   Future<AppUser?> currentUser();
   Future<AppUser> signIn({required String email, required String password});
-  Future<AppUser> signUp({required String name, required String email, required String password});
+  Future<AppUser> signUp({
+    required String name,
+    required String email,
+    required String password,
+  });
   Future<AppUser> signInWithGoogle();
   Future<String?> sendPasswordResetEmail(String email);
   Future<void> resetPassword({
@@ -45,7 +49,9 @@ class FirebaseAuthService implements AuthService {
 
   @override
   Stream<AppUser?> get authStateChanges {
-    return _auth.authStateChanges().map((user) => user == null ? null : _mapUser(user));
+    return _auth.authStateChanges().map(
+      (user) => user == null ? null : _mapUser(user),
+    );
   }
 
   @override
@@ -55,7 +61,10 @@ class FirebaseAuthService implements AuthService {
   }
 
   @override
-  Future<AppUser> signIn({required String email, required String password}) async {
+  Future<AppUser> signIn({
+    required String email,
+    required String password,
+  }) async {
     try {
       final credential = await _auth.signInWithEmailAndPassword(
         email: email.trim(),
@@ -68,7 +77,11 @@ class FirebaseAuthService implements AuthService {
   }
 
   @override
-  Future<AppUser> signUp({required String name, required String email, required String password}) async {
+  Future<AppUser> signUp({
+    required String name,
+    required String email,
+    required String password,
+  }) async {
     try {
       final credential = await _auth.createUserWithEmailAndPassword(
         email: email.trim(),
@@ -117,7 +130,10 @@ class FirebaseAuthService implements AuthService {
     required String newPassword,
   }) async {
     try {
-      await _auth.confirmPasswordReset(code: code.trim(), newPassword: newPassword);
+      await _auth.confirmPasswordReset(
+        code: code.trim(),
+        newPassword: newPassword,
+      );
     } on FirebaseAuthException catch (error) {
       throw AuthException(_mapAuthCode(error.code), code: error.code);
     }
@@ -150,7 +166,10 @@ class FirebaseAuthService implements AuthService {
       await user.delete();
     } on FirebaseAuthException catch (error) {
       if (error.code == 'requires-recent-login') {
-        throw const AuthException('Please sign in again before deleting your account', code: 'requires-recent-login');
+        throw const AuthException(
+          'Please sign in again before deleting your account',
+          code: 'requires-recent-login',
+        );
       }
       throw AuthException(_mapAuthCode(error.code), code: error.code);
     }
@@ -217,17 +236,22 @@ class LocalAuthService implements AuthService {
   }
 
   @override
-  Future<AppUser> signIn({required String email, required String password}) async {
+  Future<AppUser> signIn({
+    required String email,
+    required String password,
+  }) async {
     final users = await _readUsers();
     Map<String, dynamic>? record;
     for (final entry in users.entries) {
       final value = entry.value;
-      if ((value['email'] as String? ?? '').toLowerCase() == email.trim().toLowerCase()) {
+      if ((value['email'] as String? ?? '').toLowerCase() ==
+          email.trim().toLowerCase()) {
         record = value;
         break;
       }
     }
-    if (record == null) throw const AuthException('Email or password is incorrect');
+    if (record == null)
+      throw const AuthException('Email or password is incorrect');
     final salt = (record['salt'] as String?) ?? '';
     final hash = _hash(salt, password);
     if (record['passwordHash'] != hash) {
@@ -238,7 +262,11 @@ class LocalAuthService implements AuthService {
   }
 
   @override
-  Future<AppUser> signUp({required String name, required String email, required String password}) async {
+  Future<AppUser> signUp({
+    required String name,
+    required String email,
+    required String password,
+  }) async {
     final users = await _readUsers();
     final normalizedEmail = email.trim().toLowerCase();
     for (final record in users.values) {
@@ -297,16 +325,21 @@ class LocalAuthService implements AuthService {
     final users = await _readUsers();
     MapEntry<String, Map<String, dynamic>>? match;
     for (final entry in users.entries) {
-      if ((entry.value['email'] as String? ?? '').toLowerCase() == email.trim().toLowerCase()) {
+      if ((entry.value['email'] as String? ?? '').toLowerCase() ==
+          email.trim().toLowerCase()) {
         match = entry;
         break;
       }
     }
-    if (match == null) throw const AuthException('No account found for this email');
-    final code = (100000 + DateTime.now().microsecondsSinceEpoch.remainder(900000)).toString();
+    if (match == null)
+      throw const AuthException('No account found for this email');
+    final code =
+        (100000 + DateTime.now().microsecondsSinceEpoch.remainder(900000))
+            .toString();
     match.value['resetCode'] = code;
-    match.value['resetCodeExpiresAt'] =
-        DateTime.now().add(const Duration(minutes: 15)).millisecondsSinceEpoch;
+    match.value['resetCodeExpiresAt'] = DateTime.now()
+        .add(const Duration(minutes: 15))
+        .millisecondsSinceEpoch;
     await _store.writeMap(_usersKey, users);
     return code;
   }
@@ -320,15 +353,18 @@ class LocalAuthService implements AuthService {
     final users = await _readUsers();
     MapEntry<String, Map<String, dynamic>>? match;
     for (final entry in users.entries) {
-      if ((entry.value['email'] as String? ?? '').toLowerCase() == email.trim().toLowerCase()) {
+      if ((entry.value['email'] as String? ?? '').toLowerCase() ==
+          email.trim().toLowerCase()) {
         match = entry;
         break;
       }
     }
-    if (match == null) throw const AuthException('No account found for this email');
+    if (match == null)
+      throw const AuthException('No account found for this email');
     final savedCode = match.value['resetCode'] as String?;
     final expiresAt = match.value['resetCodeExpiresAt'] as int? ?? 0;
-    if (savedCode != code.trim() || expiresAt < DateTime.now().millisecondsSinceEpoch) {
+    if (savedCode != code.trim() ||
+        expiresAt < DateTime.now().millisecondsSinceEpoch) {
       throw const AuthException('The reset code is invalid or has expired');
     }
     final salt = IdGenerator.newId();

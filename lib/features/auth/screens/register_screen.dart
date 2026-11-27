@@ -39,7 +39,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
 
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
-    final success = await ref.read(authControllerProvider.notifier).signUp(
+    final success = await ref
+        .read(authControllerProvider.notifier)
+        .signUp(
           name: _nameController.text.trim(),
           email: _emailController.text.trim(),
           password: _passwordController.text,
@@ -51,7 +53,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   }
 
   Future<void> _google() async {
-    final success = await ref.read(authControllerProvider.notifier).signInWithGoogle();
+    final success = await ref
+        .read(authControllerProvider.notifier)
+        .signInWithGoogle();
     if (!mounted) return;
     final state = ref.read(authControllerProvider);
     showMutationFeedback(context, state.error, success ? state.message : null);
@@ -102,7 +106,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               suffix: IconButton(
                 onPressed: () => setState(() => _obscure = !_obscure),
                 icon: Icon(
-                  _obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+                  _obscure
+                      ? Icons.visibility_outlined
+                      : Icons.visibility_off_outlined,
                 ),
               ),
             ),
@@ -114,10 +120,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               prefixIcon: Icons.lock_reset_rounded,
               obscureText: _obscure,
               textInputAction: TextInputAction.done,
-              validator: (value) => Validators.confirmPassword(
-                value,
-                _passwordController.text,
-              ),
+              validator: (value) =>
+                  Validators.confirmPassword(value, _passwordController.text),
             ),
             const SizedBox(height: AppSpacing.xl),
             PrimaryButton(

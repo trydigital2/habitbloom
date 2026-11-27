@@ -11,23 +11,24 @@ import 'mutation_state.dart';
 
 final achievementsProvider = StreamProvider<List<Achievement>>((ref) {
   final user = ref.watch(currentUserProvider);
-  if (user == null) return Stream<List<Achievement>>.value(const <Achievement>[]);
+  if (user == null)
+    return Stream<List<Achievement>>.value(const <Achievement>[]);
   return ref.watch(achievementRepositoryProvider).watchAchievements(user.id);
 });
 
 final unlockedTypesProvider = Provider<Set<AchievementType>>((ref) {
   return ref
-      .watch(achievementsProvider)
-      .valueOrNull
-      ?.map((achievement) => achievement.type)
-      .toSet() ??
+          .watch(achievementsProvider)
+          .valueOrNull
+          ?.map((achievement) => achievement.type)
+          .toSet() ??
       const <AchievementType>{};
 });
 
 final achievementControllerProvider =
     StateNotifierProvider<AchievementController, MutationState>((ref) {
-  return AchievementController(ref);
-});
+      return AchievementController(ref);
+    });
 
 class AchievementController extends StateNotifier<MutationState> {
   AchievementController(this._ref) : super(MutationState.initial);
@@ -58,10 +59,13 @@ class AchievementController extends StateNotifier<MutationState> {
   }
 
   Future<void> _notify(AchievementType type) async {
-    final enabled = _ref.read(userProfileProvider).value?.notificationsEnabled ?? true;
+    final enabled =
+        _ref.read(userProfileProvider).value?.notificationsEnabled ?? true;
     if (!enabled) return;
     final achievement = Achievement.unlocked(userId: '', type: type);
-    await _ref.read(notificationServiceProvider).showInstantNotification(
+    await _ref
+        .read(notificationServiceProvider)
+        .showInstantNotification(
           title: 'Achievement unlocked',
           body: achievement.title,
         );

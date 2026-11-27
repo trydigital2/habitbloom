@@ -68,12 +68,14 @@ class StatisticsSummary {
 
   double get weeklyAverage {
     if (weekly.isEmpty) return 0;
-    return weekly.fold<double>(0, (sum, item) => sum + item.rate) / weekly.length;
+    return weekly.fold<double>(0, (sum, item) => sum + item.rate) /
+        weekly.length;
   }
 
   double get monthlyAverage {
     if (monthly.isEmpty) return 0;
-    return monthly.fold<double>(0, (sum, item) => sum + item.rate) / monthly.length;
+    return monthly.fold<double>(0, (sum, item) => sum + item.rate) /
+        monthly.length;
   }
 
   int get currentStreak {

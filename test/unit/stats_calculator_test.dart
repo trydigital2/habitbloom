@@ -62,7 +62,10 @@ void main() {
       today: today,
     );
 
-    expect(summary.bestHabits.map((item) => item.habit.id), contains(consistent.id));
+    expect(
+      summary.bestHabits.map((item) => item.habit.id),
+      contains(consistent.id),
+    );
     expect(
       summary.missedHabits.map((item) => item.habit.id),
       containsAll(<String>[consistent.id, inconsistent.id]),

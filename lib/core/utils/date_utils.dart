@@ -13,7 +13,8 @@ class DateUtilsX {
 
   static DateTime dateFromKey(String key) => _dateKeyFormat.parse(key);
 
-  static DateTime startOfDay(DateTime date) => DateTime(date.year, date.month, date.day);
+  static DateTime startOfDay(DateTime date) =>
+      DateTime(date.year, date.month, date.day);
 
   static DateTime endOfDay(DateTime date) {
     return DateTime(date.year, date.month, date.day, 23, 59, 59, 999);
@@ -75,17 +76,23 @@ class DateUtilsX {
 
   static String formatTime(DateTime date) => _timeFormat.format(date);
 
-  static String formatDisplayTime(DateTime date) => _timeDisplayFormat.format(date);
+  static String formatDisplayTime(DateTime date) =>
+      _timeDisplayFormat.format(date);
 
   static String formatTimeOfDay(TimeOfDay time) {
     final now = DateTime.now();
-    return _timeDisplayFormat.format(DateTime(now.year, now.month, now.day, time.hour, time.minute));
+    return _timeDisplayFormat.format(
+      DateTime(now.year, now.month, now.day, time.hour, time.minute),
+    );
   }
 
   static TimeOfDay timeFromString(String value) {
     final parts = value.split(':');
     if (parts.length != 2) return const TimeOfDay(hour: 8, minute: 0);
-    return TimeOfDay(hour: int.tryParse(parts.first) ?? 8, minute: int.tryParse(parts.last) ?? 0);
+    return TimeOfDay(
+      hour: int.tryParse(parts.first) ?? 8,
+      minute: int.tryParse(parts.last) ?? 0,
+    );
   }
 
   static String timeToString(TimeOfDay time) {

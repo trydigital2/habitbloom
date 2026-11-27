@@ -11,7 +11,10 @@ abstract class HabitDataSource {
 
   Future<List<Habit>> getHabits(String userId);
   Future<List<HabitLog>> getLogs(String userId);
-  Future<List<HabitLog>> getLogsForHabit({required String habitId, required String userId});
+  Future<List<HabitLog>> getLogsForHabit({
+    required String habitId,
+    required String userId,
+  });
 
   Future<String> addHabit(Habit habit);
   Future<void> updateHabit(Habit habit);

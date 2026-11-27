@@ -38,7 +38,10 @@ class AuthRepository {
     return _syncUser(user);
   }
 
-  Future<AppUser> signIn({required String email, required String password}) async {
+  Future<AppUser> signIn({
+    required String email,
+    required String password,
+  }) async {
     final user = await authService.signIn(email: email, password: password);
     return _syncUser(user);
   }
@@ -48,7 +51,11 @@ class AuthRepository {
     required String email,
     required String password,
   }) async {
-    final user = await authService.signUp(name: name, email: email, password: password);
+    final user = await authService.signUp(
+      name: name,
+      email: email,
+      password: password,
+    );
     return _syncUser(user);
   }
 
@@ -82,7 +89,9 @@ class AuthRepository {
   }) async {
     final current = await currentUser();
     if (current == null) throw const AppException('You need to be signed in');
-    final image = clearProfileImage ? null : profileImage ?? current.profileImage;
+    final image = clearProfileImage
+        ? null
+        : profileImage ?? current.profileImage;
     await authService.updateProfile(name: name, photoUrl: image);
     final updated = current.copyWith(
       name: name,

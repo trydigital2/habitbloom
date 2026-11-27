@@ -36,7 +36,9 @@ class HomeScreen extends ConsumerWidget {
     });
 
     if (userAsync.isLoading || habitsAsync.isLoading || logsAsync.isLoading) {
-      return const Scaffold(body: AppLoading(message: 'Preparing your garden...'));
+      return const Scaffold(
+        body: AppLoading(message: 'Preparing your garden...'),
+      );
     }
     if (userAsync.hasError || habitsAsync.hasError || logsAsync.hasError) {
       return Scaffold(
@@ -55,7 +57,9 @@ class HomeScreen extends ConsumerWidget {
     final habits = ref.watch(activeHabitsProvider);
     final scheduled = ref.watch(todaysHabitsProvider);
     final completions = ref.watch(completionByHabitProvider(dateKey));
-    final completed = scheduled.where((habit) => completions[habit.id] == true).length;
+    final completed = scheduled
+        .where((habit) => completions[habit.id] == true)
+        .length;
     final insights = ref.watch(statsProvider).insights;
     final streaks = <String, int>{
       for (final insight in insights) insight.habit.id: insight.currentStreak,

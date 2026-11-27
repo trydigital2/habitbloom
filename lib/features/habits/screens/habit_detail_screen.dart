@@ -40,7 +40,9 @@ class HabitDetailScreen extends ConsumerWidget {
     });
 
     if (habitsAsync.isLoading || logsAsync.isLoading) {
-      return const Scaffold(body: AppLoading(message: 'Loading habit details...'));
+      return const Scaffold(
+        body: AppLoading(message: 'Loading habit details...'),
+      );
     }
     final habit = ref.watch(habitByIdProvider(habitId));
     if (habit == null) {
@@ -53,10 +55,11 @@ class HabitDetailScreen extends ConsumerWidget {
       );
     }
 
-    final logs = (logsAsync.value ?? const <HabitLog>[])
-        .where((log) => log.habitId == habit.id && log.isCompleted)
-        .toList()
-      ..sort((a, b) => b.completionDate.compareTo(a.completionDate));
+    final logs =
+        (logsAsync.value ?? const <HabitLog>[])
+            .where((log) => log.habitId == habit.id && log.isCompleted)
+            .toList()
+          ..sort((a, b) => b.completionDate.compareTo(a.completionDate));
     final dates = logs.map((log) => log.completionDate).toSet();
     final insight = ref
         .watch(statsProvider)
@@ -131,7 +134,10 @@ class HabitDetailScreen extends ConsumerWidget {
                 ),
               ),
             ),
-          SectionHeader(title: 'Your progress', subtitle: 'Every small step counts'),
+          SectionHeader(
+            title: 'Your progress',
+            subtitle: 'Every small step counts',
+          ),
           const SizedBox(height: AppSpacing.md),
           GridView.count(
             crossAxisCount: 2,
@@ -181,10 +187,17 @@ class HabitDetailScreen extends ConsumerWidget {
                 final color = done
                     ? HabitCatalog.category(habit.category).color
                     : scheduled
-                        ? Theme.of(context).colorScheme.outline.withValues(alpha: 0.28)
-                        : Colors.transparent;
+                    ? Theme.of(
+                        context,
+                      ).colorScheme.outline.withValues(alpha: 0.28)
+                    : Colors.transparent;
                 return Tooltip(
-                  message: '${DateUtilsX.formatShortDate(day)} — ${done ? 'Done' : scheduled ? 'Missed' : 'Rest day'}',
+                  message:
+                      '${DateUtilsX.formatShortDate(day)} — ${done
+                          ? 'Done'
+                          : scheduled
+                          ? 'Missed'
+                          : 'Rest day'}',
                   child: Container(
                     width: 22,
                     height: 22,
@@ -194,7 +207,9 @@ class HabitDetailScreen extends ConsumerWidget {
                       border: Border.all(
                         color: scheduled
                             ? Colors.transparent
-                            : Theme.of(context).colorScheme.outline.withValues(alpha: 0.2),
+                            : Theme.of(
+                                context,
+                              ).colorScheme.outline.withValues(alpha: 0.2),
                       ),
                     ),
                   ),
@@ -205,7 +220,9 @@ class HabitDetailScreen extends ConsumerWidget {
           const SizedBox(height: AppSpacing.xxl),
           SectionHeader(
             title: 'Recent activity',
-            subtitle: logs.isEmpty ? 'No completions yet' : '${logs.length} completed days',
+            subtitle: logs.isEmpty
+                ? 'No completions yet'
+                : '${logs.length} completed days',
           ),
           const SizedBox(height: AppSpacing.md),
           if (logs.isEmpty)
@@ -220,35 +237,44 @@ class HabitDetailScreen extends ConsumerWidget {
               ),
             )
           else
-            ...logs.take(12).map(
-              (log) => Padding(
-                padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                child: AppCard(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.md,
-                    vertical: AppSpacing.sm,
-                  ),
-                  child: ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: Icon(
-                      Icons.check_circle_rounded,
-                      color: HabitCatalog.category(habit.category).color,
-                    ),
-                    title: Text(DateUtilsX.formatFullDate(DateUtilsX.dateFromKey(log.completionDate))),
-                    subtitle: Text(
-                      'Completed at ${DateUtilsX.formatDisplayTime(log.completedAt)}',
-                    ),
-                    trailing: IconButton(
-                      tooltip: 'Undo',
-                      icon: const Icon(Icons.undo_rounded),
-                      onPressed: () => ref
-                          .read(trackingControllerProvider.notifier)
-                          .undo(habit, DateUtilsX.dateFromKey(log.completionDate)),
+            ...logs
+                .take(12)
+                .map(
+                  (log) => Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                    child: AppCard(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.md,
+                        vertical: AppSpacing.sm,
+                      ),
+                      child: ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: Icon(
+                          Icons.check_circle_rounded,
+                          color: HabitCatalog.category(habit.category).color,
+                        ),
+                        title: Text(
+                          DateUtilsX.formatFullDate(
+                            DateUtilsX.dateFromKey(log.completionDate),
+                          ),
+                        ),
+                        subtitle: Text(
+                          'Completed at ${DateUtilsX.formatDisplayTime(log.completedAt)}',
+                        ),
+                        trailing: IconButton(
+                          tooltip: 'Undo',
+                          icon: const Icon(Icons.undo_rounded),
+                          onPressed: () => ref
+                              .read(trackingControllerProvider.notifier)
+                              .undo(
+                                habit,
+                                DateUtilsX.dateFromKey(log.completionDate),
+                              ),
+                        ),
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ),
         ],
       ),
       bottomNavigationBar: isScheduledToday && habit.isActive
@@ -262,15 +288,17 @@ class HabitDetailScreen extends ConsumerWidget {
                 ),
                 child: PrimaryButton(
                   label: isDoneToday ? 'Done for today ✓' : 'Mark as done',
-                  icon: isDoneToday ? Icons.check_rounded : Icons.add_task_rounded,
+                  icon: isDoneToday
+                      ? Icons.check_rounded
+                      : Icons.add_task_rounded,
                   loading: tracking.loading || state.loading,
                   onPressed: isDoneToday
                       ? () => ref
-                          .read(trackingControllerProvider.notifier)
-                          .undo(habit, today)
+                            .read(trackingControllerProvider.notifier)
+                            .undo(habit, today)
                       : () => ref
-                          .read(trackingControllerProvider.notifier)
-                          .toggle(habit, today),
+                            .read(trackingControllerProvider.notifier)
+                            .toggle(habit, today),
                 ),
               ),
             )
@@ -313,17 +341,16 @@ class _HeroCard extends StatelessWidget {
                   children: <Widget>[
                     Text(
                       habit.title,
-                      style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                            fontWeight: FontWeight.w800,
-                          ),
+                      style: Theme.of(context).textTheme.headlineSmall
+                          ?.copyWith(fontWeight: FontWeight.w800),
                     ),
                     const SizedBox(height: AppSpacing.xs),
                     Text(
                       info.label,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: info.color,
-                            fontWeight: FontWeight.w700,
-                          ),
+                        color: info.color,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ],
                 ),
@@ -332,14 +359,20 @@ class _HeroCard extends StatelessWidget {
           ),
           if (habit.description.isNotEmpty) ...<Widget>[
             const SizedBox(height: AppSpacing.lg),
-            Text(habit.description, style: Theme.of(context).textTheme.bodyMedium),
+            Text(
+              habit.description,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
           ],
           const SizedBox(height: AppSpacing.lg),
           Wrap(
             spacing: AppSpacing.lg,
             runSpacing: AppSpacing.sm,
             children: <Widget>[
-              _Info(icon: Icons.calendar_today_rounded, text: habit.scheduleLabel),
+              _Info(
+                icon: Icons.calendar_today_rounded,
+                text: habit.scheduleLabel,
+              ),
               if (habit.goal.isNotEmpty)
                 _Info(icon: Icons.track_changes_rounded, text: habit.goal),
               if (habit.reminderEnabled && habit.reminderTime != null)

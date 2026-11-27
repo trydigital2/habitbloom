@@ -26,19 +26,22 @@ class PrivacyScreen extends StatelessWidget {
           _InfoCard(
             icon: Icons.person_outline_rounded,
             title: 'Your account',
-            body: 'Your name, email address and display preferences. '
+            body:
+                'Your name, email address and display preferences. '
                 'Your password is never stored in plain text.',
           ),
           _InfoCard(
             icon: Icons.checklist_rounded,
             title: 'Your habits',
-            body: 'Habits, completion history and achievements are tied to your account '
+            body:
+                'Habits, completion history and achievements are tied to your account '
                 'so they stay available across devices when cloud sync is enabled.',
           ),
           _InfoCard(
             icon: Icons.notifications_none_rounded,
             title: 'Notifications',
-            body: 'Reminder times are stored locally so HabitBloom can notify you '
+            body:
+                'Reminder times are stored locally so HabitBloom can notify you '
                 'at the right moment. You can turn reminders off any time.',
           ),
           SizedBox(height: AppSpacing.xxl),
@@ -47,13 +50,15 @@ class PrivacyScreen extends StatelessWidget {
           _InfoCard(
             icon: Icons.visibility_off_outlined,
             title: 'Private by default',
-            body: 'HabitBloom does not sell your data or share it with advertisers. '
+            body:
+                'HabitBloom does not sell your data or share it with advertisers. '
                 'Firestore and Storage security rules restrict access to your own account.',
           ),
           _InfoCard(
             icon: Icons.delete_forever_outlined,
             title: 'Delete your data',
-            body: 'Open Settings → Delete account to permanently remove your account, '
+            body:
+                'Open Settings → Delete account to permanently remove your account, '
                 'habits, history and achievements.',
           ),
           SizedBox(height: AppSpacing.xxl),
@@ -111,11 +116,10 @@ class _InfoCard extends StatelessWidget {
                   Text(
                     body,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: Theme.of(context)
-                              .colorScheme
-                              .onSurface
-                              .withValues(alpha: 0.68),
-                        ),
+                      color: Theme.of(
+                        context,
+                      ).colorScheme.onSurface.withValues(alpha: 0.68),
+                    ),
                   ),
                 ],
               ),
@@ -135,8 +139,8 @@ class _Footer extends StatelessWidget {
     return Text(
       'Last updated: 2026',
       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-            color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
-          ),
+        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
+      ),
       textAlign: TextAlign.center,
     );
   }

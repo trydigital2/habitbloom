@@ -20,23 +20,19 @@ final userProfileProvider = StreamProvider<AppUser?>((ref) {
 
 final authControllerProvider =
     StateNotifierProvider<AuthController, MutationState>((ref) {
-  return AuthController(ref);
-});
+      return AuthController(ref);
+    });
 
 class AuthController extends StateNotifier<MutationState> {
   AuthController(this._ref) : super(MutationState.initial);
 
   final Ref _ref;
 
-  Future<bool> signIn({
-    required String email,
-    required String password,
-  }) async {
+  Future<bool> signIn({required String email, required String password}) async {
     return _run(() async {
-      await _ref.read(authRepositoryProvider).signIn(
-            email: email,
-            password: password,
-          );
+      await _ref
+          .read(authRepositoryProvider)
+          .signIn(email: email, password: password);
       _invalidateUserData();
       return 'Welcome back';
     });
@@ -48,11 +44,9 @@ class AuthController extends StateNotifier<MutationState> {
     required String password,
   }) async {
     return _run(() async {
-      await _ref.read(authRepositoryProvider).signUp(
-            name: name,
-            email: email,
-            password: password,
-          );
+      await _ref
+          .read(authRepositoryProvider)
+          .signUp(name: name, email: email, password: password);
       _invalidateUserData();
       return 'Your account is ready';
     });
@@ -76,7 +70,9 @@ class AuthController extends StateNotifier<MutationState> {
   Future<String?> requestPasswordReset(String email) async {
     state = const MutationState(loading: true);
     try {
-      final code = await _ref.read(authRepositoryProvider).sendPasswordResetEmail(email);
+      final code = await _ref
+          .read(authRepositoryProvider)
+          .sendPasswordResetEmail(email);
       state = const MutationState(message: 'Reset instructions sent');
       return code;
     } catch (error) {
@@ -91,11 +87,9 @@ class AuthController extends StateNotifier<MutationState> {
     required String newPassword,
   }) async {
     return _run(() async {
-      await _ref.read(authRepositoryProvider).resetPassword(
-            email: email,
-            code: code,
-            newPassword: newPassword,
-          );
+      await _ref
+          .read(authRepositoryProvider)
+          .resetPassword(email: email, code: code, newPassword: newPassword);
       return 'Password updated. You can sign in now.';
     });
   }

@@ -52,7 +52,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         return isAuthRoute ? null : '/login';
       }
 
-      final needsOnboarding = profileAsync.valueOrNull?.onboardingComplete != true;
+      final needsOnboarding =
+          profileAsync.valueOrNull?.onboardingComplete != true;
       if (needsOnboarding && location != '/onboarding') return '/onboarding';
       if (!needsOnboarding && isAuthRoute) return '/home';
       return null;
@@ -66,10 +67,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/onboarding',
         builder: (context, state) => const OnboardingScreen(),
       ),
-      GoRoute(
-        path: '/login',
-        builder: (context, state) => const LoginScreen(),
-      ),
+      GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
       GoRoute(
         path: '/register',
         builder: (context, state) => const RegisterScreen(),
@@ -99,9 +97,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: ':id/edit',
-                builder: (context, state) => HabitFormScreen(
-                  habitId: state.pathParameters['id'],
-                ),
+                builder: (context, state) =>
+                    HabitFormScreen(habitId: state.pathParameters['id']),
               ),
               GoRoute(
                 path: ':id',

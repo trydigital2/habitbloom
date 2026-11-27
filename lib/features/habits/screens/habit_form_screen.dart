@@ -30,7 +30,8 @@ class HabitFormScreen extends ConsumerWidget {
     final isEdit = id != null && id.isNotEmpty;
     final editing = isEdit ? ref.watch(habitByIdProvider(id)) : null;
 
-    if (habitsAsync.isLoading || (isEdit && editing == null && habitsAsync.isLoading)) {
+    if (habitsAsync.isLoading ||
+        (isEdit && editing == null && habitsAsync.isLoading)) {
       return const Scaffold(body: AppLoading(message: 'Loading habit...'));
     }
     if (habitsAsync.hasError) {
@@ -97,7 +98,8 @@ class _HabitFormState extends ConsumerState<_HabitForm> {
     _icon = habit?.icon ?? HabitCatalog.defaultIcon;
     _color = habit?.colorValue ?? 0;
     _reminderEnabled = habit?.reminderEnabled ?? false;
-    _reminderTime = _parseTime(habit?.reminderTime) ?? const TimeOfDay(hour: 9, minute: 0);
+    _reminderTime =
+        _parseTime(habit?.reminderTime) ?? const TimeOfDay(hour: 9, minute: 0);
   }
 
   @override
@@ -153,7 +155,10 @@ class _HabitFormState extends ConsumerState<_HabitForm> {
               ),
             ),
             const SizedBox(height: AppSpacing.xl),
-            SectionHeader(title: 'The basics', subtitle: 'What do you want to do?'),
+            SectionHeader(
+              title: 'The basics',
+              subtitle: 'What do you want to do?',
+            ),
             const SizedBox(height: AppSpacing.md),
             AppTextField(
               controller: _title,
@@ -161,8 +166,10 @@ class _HabitFormState extends ConsumerState<_HabitForm> {
               hint: 'e.g. Drink 8 glasses of water',
               prefixIcon: Icons.edit_rounded,
               validator: (value) {
-                if (value == null || value.trim().isEmpty) return 'Give your habit a name';
-                if (value.trim().length > 60) return 'Keep it under 60 characters';
+                if (value == null || value.trim().isEmpty)
+                  return 'Give your habit a name';
+                if (value.trim().length > 60)
+                  return 'Keep it under 60 characters';
                 return null;
               },
             ),
@@ -182,7 +189,10 @@ class _HabitFormState extends ConsumerState<_HabitForm> {
               prefixIcon: Icons.track_changes_rounded,
             ),
             const SizedBox(height: AppSpacing.xxl),
-            SectionHeader(title: 'Category', subtitle: 'Group similar habits together'),
+            SectionHeader(
+              title: 'Category',
+              subtitle: 'Group similar habits together',
+            ),
             const SizedBox(height: AppSpacing.md),
             Wrap(
               spacing: AppSpacing.sm,
@@ -191,28 +201,41 @@ class _HabitFormState extends ConsumerState<_HabitForm> {
                 final selected = category.key == _category;
                 return ChoiceChip(
                   label: Text(category.label),
-                  avatar: Icon(category.icon, size: 16, color: selected ? null : category.color),
+                  avatar: Icon(
+                    category.icon,
+                    size: 16,
+                    color: selected ? null : category.color,
+                  ),
                   selected: selected,
                   onSelected: (_) => setState(() => _category = category.key),
                 );
               }).toList(),
             ),
             const SizedBox(height: AppSpacing.xxl),
-            SectionHeader(title: 'Schedule', subtitle: 'How often should you do it?'),
+            SectionHeader(
+              title: 'Schedule',
+              subtitle: 'How often should you do it?',
+            ),
             const SizedBox(height: AppSpacing.md),
             SegmentedButton<HabitFrequency>(
               segments: HabitFrequency.values
-                  .map((frequency) => ButtonSegment<HabitFrequency>(
-                        value: frequency,
-                        label: Text(frequency.label),
-                      ))
+                  .map(
+                    (frequency) => ButtonSegment<HabitFrequency>(
+                      value: frequency,
+                      label: Text(frequency.label),
+                    ),
+                  )
                   .toList(),
               selected: <HabitFrequency>{_frequency},
-              onSelectionChanged: (selection) => setState(() => _frequency = selection.first),
+              onSelectionChanged: (selection) =>
+                  setState(() => _frequency = selection.first),
             ),
             if (_frequency != HabitFrequency.daily) ...<Widget>[
               const SizedBox(height: AppSpacing.lg),
-              Text('Choose days', style: Theme.of(context).textTheme.titleSmall),
+              Text(
+                'Choose days',
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
               const SizedBox(height: AppSpacing.sm),
               Wrap(
                 spacing: AppSpacing.sm,
@@ -234,7 +257,10 @@ class _HabitFormState extends ConsumerState<_HabitForm> {
               ),
             ],
             const SizedBox(height: AppSpacing.xxl),
-            SectionHeader(title: 'Appearance', subtitle: 'Pick an icon and color'),
+            SectionHeader(
+              title: 'Appearance',
+              subtitle: 'Pick an icon and color',
+            ),
             const SizedBox(height: AppSpacing.md),
             SizedBox(
               height: 58,
@@ -257,40 +283,54 @@ class _HabitFormState extends ConsumerState<_HabitForm> {
             const SizedBox(height: AppSpacing.lg),
             Wrap(
               spacing: AppSpacing.sm,
-              children: <int>[
-                0,
-                0xFF4CAF78,
-                0xFF7C9EE8,
-                0xFF9B8CE8,
-                0xFFE78C8C,
-                0xFFF2C879,
-                0xFFE68E5B,
-              ].map((value) {
-                final color = Color(
-                  value == 0
-                      ? Theme.of(context).colorScheme.primary.toARGB32()
-                      : value,
-                );
-                final selected = value == _color;
-                return GestureDetector(
-                  onTap: () => setState(() => _color = value),
-                  child: Container(
-                    width: 38,
-                    height: 38,
-                    decoration: BoxDecoration(
-                      color: color,
-                      shape: BoxShape.circle,
-                      border: selected
-                          ? Border.all(color: Theme.of(context).colorScheme.onSurface, width: 3)
-                          : null,
-                    ),
-                    child: selected ? const Icon(Icons.check_rounded, color: Colors.white) : null,
-                  ),
-                );
-              }).toList(),
+              children:
+                  <int>[
+                    0,
+                    0xFF4CAF78,
+                    0xFF7C9EE8,
+                    0xFF9B8CE8,
+                    0xFFE78C8C,
+                    0xFFF2C879,
+                    0xFFE68E5B,
+                  ].map((value) {
+                    final color = Color(
+                      value == 0
+                          ? Theme.of(context).colorScheme.primary.toARGB32()
+                          : value,
+                    );
+                    final selected = value == _color;
+                    return GestureDetector(
+                      onTap: () => setState(() => _color = value),
+                      child: Container(
+                        width: 38,
+                        height: 38,
+                        decoration: BoxDecoration(
+                          color: color,
+                          shape: BoxShape.circle,
+                          border: selected
+                              ? Border.all(
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onSurface,
+                                  width: 3,
+                                )
+                              : null,
+                        ),
+                        child: selected
+                            ? const Icon(
+                                Icons.check_rounded,
+                                color: Colors.white,
+                              )
+                            : null,
+                      ),
+                    );
+                  }).toList(),
             ),
             const SizedBox(height: AppSpacing.xxl),
-            SectionHeader(title: 'Reminder', subtitle: 'A gentle nudge at the right time'),
+            SectionHeader(
+              title: 'Reminder',
+              subtitle: 'A gentle nudge at the right time',
+            ),
             SwitchListTile(
               value: _reminderEnabled,
               onChanged: (value) => setState(() => _reminderEnabled = value),
@@ -328,9 +368,9 @@ class _HabitFormState extends ConsumerState<_HabitForm> {
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     if (_frequency != HabitFrequency.daily && _days.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Select at least one day')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Select at least one day')));
       return;
     }
     final reminder = _reminderEnabled

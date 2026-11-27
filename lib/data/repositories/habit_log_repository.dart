@@ -17,7 +17,8 @@ class HabitLogRepository {
 
   final HabitDataSource _dataSource;
 
-  Stream<List<HabitLog>> watchLogs(String userId) => _dataSource.watchLogs(userId);
+  Stream<List<HabitLog>> watchLogs(String userId) =>
+      _dataSource.watchLogs(userId);
 
   Future<List<HabitLog>> getLogs(String userId) => _dataSource.getLogs(userId);
 

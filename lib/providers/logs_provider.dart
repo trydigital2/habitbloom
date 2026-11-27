@@ -16,15 +16,18 @@ final logsProvider = StreamProvider<List<HabitLog>>((ref) {
 
 final completionDatesProvider = Provider<Set<String>>((ref) {
   return ref
-      .watch(logsProvider)
-      .valueOrNull
-      ?.where((log) => log.isCompleted)
-      .map((log) => log.completionDate)
-      .toSet() ??
+          .watch(logsProvider)
+          .valueOrNull
+          ?.where((log) => log.isCompleted)
+          .map((log) => log.completionDate)
+          .toSet() ??
       const <String>{};
 });
 
-final completionByHabitProvider = Provider.family<Map<String, bool>, String>((ref, dateKey) {
+final completionByHabitProvider = Provider.family<Map<String, bool>, String>((
+  ref,
+  dateKey,
+) {
   final logs = ref.watch(logsProvider).valueOrNull ?? const <HabitLog>[];
   return <String, bool>{
     for (final log in logs)
@@ -34,8 +37,8 @@ final completionByHabitProvider = Provider.family<Map<String, bool>, String>((re
 
 final trackingControllerProvider =
     StateNotifierProvider<TrackingController, MutationState>((ref) {
-  return TrackingController(ref);
-});
+      return TrackingController(ref);
+    });
 
 class TrackingController extends StateNotifier<MutationState> {
   TrackingController(this._ref) : super(MutationState.initial);
@@ -48,37 +51,24 @@ class TrackingController extends StateNotifier<MutationState> {
     final dateKey = DateUtilsX.dateKey(day);
     final completions = _ref.read(completionByHabitProvider(dateKey));
     final isDone = completions[habit.id] ?? false;
-    return _run(
-      () async {
-        final repository = _ref.read(habitLogRepositoryProvider);
-        if (isDone) {
-          await repository.undo(
-            userId: user.id,
-            habitId: habit.id,
-            day: day,
-          );
-        } else {
-          await repository.complete(
-            userId: user.id,
-            habitId: habit.id,
-            day: day,
-          );
-        }
-        return isDone ? 'Completion undone' : 'Habit completed';
-      },
-      evaluateAchievements: !isDone,
-    );
+    return _run(() async {
+      final repository = _ref.read(habitLogRepositoryProvider);
+      if (isDone) {
+        await repository.undo(userId: user.id, habitId: habit.id, day: day);
+      } else {
+        await repository.complete(userId: user.id, habitId: habit.id, day: day);
+      }
+      return isDone ? 'Completion undone' : 'Habit completed';
+    }, evaluateAchievements: !isDone);
   }
 
   Future<bool> undo(Habit habit, DateTime day) async {
     final user = _ref.read(currentUserProvider);
     if (user == null) return false;
     return _run(() async {
-      await _ref.read(habitLogRepositoryProvider).undo(
-            userId: user.id,
-            habitId: habit.id,
-            day: day,
-          );
+      await _ref
+          .read(habitLogRepositoryProvider)
+          .undo(userId: user.id, habitId: habit.id, day: day);
       return 'Completion undone';
     });
   }

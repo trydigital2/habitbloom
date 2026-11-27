@@ -15,14 +15,8 @@ void main() {
     expect(Validators.email('ada@example.com'), isNull);
     expect(Validators.password('short'), isNotNull);
     expect(Validators.password('StrongPass1'), isNull);
-    expect(
-      Validators.confirmPassword('StrongPass1', 'StrongPass1'),
-      isNull,
-    );
-    expect(
-      Validators.confirmPassword('weak', 'StrongPass1'),
-      isNotNull,
-    );
+    expect(Validators.confirmPassword('StrongPass1', 'StrongPass1'), isNull);
+    expect(Validators.confirmPassword('weak', 'StrongPass1'), isNotNull);
   });
 
   test('validates habit title and description limits', () {

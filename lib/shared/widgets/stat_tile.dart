@@ -33,7 +33,9 @@ class StatTile extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           Text(
             value,
-            style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
           ),
           const SizedBox(height: 2),
           Text(

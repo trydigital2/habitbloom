@@ -26,7 +26,9 @@ class HabitIconBadge extends StatelessWidget {
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.14),
         borderRadius: BorderRadius.circular(size * 0.3),
-        border: showBorder ? Border.all(color: color.withValues(alpha: 0.35)) : null,
+        border: showBorder
+            ? Border.all(color: color.withValues(alpha: 0.35))
+            : null,
       ),
       child: Icon(
         HabitCatalog.icon(habit.icon),
@@ -71,10 +73,7 @@ class DoneCheck extends StatelessWidget {
       height: 26,
       decoration: BoxDecoration(
         color: isDone ? color : Colors.transparent,
-        border: Border.all(
-          color: isDone ? color : AppColors.border,
-          width: 2,
-        ),
+        border: Border.all(color: isDone ? color : AppColors.border, width: 2),
         shape: BoxShape.circle,
       ),
       child: isDone

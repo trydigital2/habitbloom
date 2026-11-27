@@ -26,7 +26,9 @@ class DashboardHeader extends StatelessWidget {
     final progress = scheduled == 0 ? 0.0 : completed / scheduled;
     final now = DateTime.now();
     final greeting = _greeting(now.hour);
-    final firstName = name.trim().isEmpty ? 'friend' : name.trim().split(RegExp(r'\s+')).first;
+    final firstName = name.trim().isEmpty
+        ? 'friend'
+        : name.trim().split(RegExp(r'\s+')).first;
 
     return Container(
       decoration: BoxDecoration(
@@ -46,7 +48,9 @@ class DashboardHeader extends StatelessWidget {
         children: <Widget>[
           Text(
             DateUtilsX.formatFullDate(now),
-            style: theme.textTheme.bodySmall?.copyWith(color: Colors.white.withValues(alpha: 0.82)),
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: Colors.white.withValues(alpha: 0.82),
+            ),
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
@@ -133,12 +137,19 @@ class _StatRow extends StatelessWidget {
         Expanded(
           child: Text(
             label,
-            style: TextStyle(color: Colors.white.withValues(alpha: 0.86), fontSize: 13),
+            style: TextStyle(
+              color: Colors.white.withValues(alpha: 0.86),
+              fontSize: 13,
+            ),
           ),
         ),
         Text(
           value,
-          style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w800),
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 17,
+            fontWeight: FontWeight.w800,
+          ),
         ),
       ],
     );

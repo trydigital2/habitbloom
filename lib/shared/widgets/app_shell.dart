@@ -35,7 +35,8 @@ class MainShellScreen extends StatelessWidget {
 
   int _indexFor(String path) {
     for (var i = 0; i < _destinations.length; i++) {
-      if (path == _destinations[i] || path.startsWith('${_destinations[i]}/')) return i;
+      if (path == _destinations[i] || path.startsWith('${_destinations[i]}/'))
+        return i;
     }
     return 0;
   }
@@ -51,7 +52,9 @@ class MainShellScreen extends StatelessWidget {
           color: Theme.of(context).colorScheme.surface,
           border: Border(
             top: BorderSide(
-              color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.35),
+              color: Theme.of(
+                context,
+              ).colorScheme.outline.withValues(alpha: 0.35),
             ),
           ),
         ),

@@ -60,7 +60,9 @@ class Habit {
       category: category ?? this.category,
       frequency: frequency ?? this.frequency,
       selectedDays: selectedDays ?? List<int>.from(this.selectedDays),
-      reminderTime: reminderTimeCleared == true ? null : reminderTime ?? this.reminderTime,
+      reminderTime: reminderTimeCleared == true
+          ? null
+          : reminderTime ?? this.reminderTime,
       reminderEnabled: reminderEnabled ?? this.reminderEnabled,
       icon: icon ?? this.icon,
       colorValue: colorValue ?? this.colorValue,
@@ -123,10 +125,13 @@ class Habit {
       frequency: HabitFrequency.from((json['frequency'] ?? 'daily') as String),
       selectedDays: DateUtilsX.normalizedWeekdays(days),
       reminderTime: json['reminderTime'] as String?,
-      reminderEnabled: json['reminderEnabled'] as bool? ?? json['reminderTime'] != null,
+      reminderEnabled:
+          json['reminderEnabled'] as bool? ?? json['reminderTime'] != null,
       icon: (json['icon'] ?? HabitCatalog.defaultIcon) as String,
       colorValue: (json['color'] as int?) ?? 0,
-      createdAt: DateTime.tryParse((json['createdAt'] ?? '').toString()) ?? DateTime.now(),
+      createdAt:
+          DateTime.tryParse((json['createdAt'] ?? '').toString()) ??
+          DateTime.now(),
       isActive: json['isActive'] as bool? ?? true,
       goal: (json['goal'] ?? '') as String,
     );

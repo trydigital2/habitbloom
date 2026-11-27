@@ -71,12 +71,17 @@ class HabitTile extends StatelessWidget {
                   const SizedBox(height: 4),
                   Row(
                     children: <Widget>[
-                      Icon(Icons.local_fire_department_rounded,
-                          size: 13, color: color),
+                      Icon(
+                        Icons.local_fire_department_rounded,
+                        size: 13,
+                        color: color,
+                      ),
                       const SizedBox(width: 3),
                       Text(
                         '$streak day streak',
-                        style: theme.textTheme.labelSmall?.copyWith(color: color),
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: color,
+                        ),
                       ),
                     ],
                   ),

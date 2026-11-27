@@ -41,7 +41,9 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
     });
 
     if (habitsAsync.isLoading) {
-      return const Scaffold(body: AppLoading(message: 'Loading your habits...'));
+      return const Scaffold(
+        body: AppLoading(message: 'Loading your habits...'),
+      );
     }
     if (habitsAsync.hasError) {
       return Scaffold(
@@ -54,10 +56,12 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
 
     final allHabits = habitsAsync.value ?? const <Habit>[];
     final habits = allHabits.where((habit) {
-      final statusMatch = _statusFilter == 'all' ||
+      final statusMatch =
+          _statusFilter == 'all' ||
           (_statusFilter == 'active' && habit.isActive) ||
           (_statusFilter == 'paused' && !habit.isActive);
-      final categoryMatch = _categoryFilter == 'all' || habit.category == _categoryFilter;
+      final categoryMatch =
+          _categoryFilter == 'all' || habit.category == _categoryFilter;
       return statusMatch && categoryMatch;
     }).toList();
 
@@ -80,10 +84,17 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
       body: Column(
         children: <Widget>[
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.pagePadding),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.pagePadding,
+            ),
             child: Row(
               children: <Widget>[
-                Expanded(child: _StatusChips(value: _statusFilter, onChanged: (v) => setState(() => _statusFilter = v))),
+                Expanded(
+                  child: _StatusChips(
+                    value: _statusFilter,
+                    onChanged: (v) => setState(() => _statusFilter = v),
+                  ),
+                ),
               ],
             ),
           ),
@@ -92,7 +103,9 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
             height: 42,
             child: ListView(
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.pagePadding),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.pagePadding,
+              ),
               children: <Widget>[
                 _CategoryChip(
                   label: 'All',
@@ -103,7 +116,8 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
                   (category) => _CategoryChip(
                     label: category.label,
                     selected: _categoryFilter == category.key,
-                    onSelected: () => setState(() => _categoryFilter = category.key),
+                    onSelected: () =>
+                        setState(() => _categoryFilter = category.key),
                     color: category.color,
                   ),
                 ),
@@ -115,7 +129,9 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
             child: habits.isEmpty
                 ? EmptyState(
                     icon: Icons.checklist_rounded,
-                    title: allHabits.isEmpty ? AppStrings.noHabitsTitle : 'No habits match',
+                    title: allHabits.isEmpty
+                        ? AppStrings.noHabitsTitle
+                        : 'No habits match',
                     body: allHabits.isEmpty
                         ? AppStrings.noHabitsBody
                         : 'Try a different filter or add a new habit.',
@@ -135,7 +151,8 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
                         return Padding(
                           padding: const EdgeInsets.only(bottom: AppSpacing.md),
                           child: SectionHeader(
-                            title: '${habits.length} habit${habits.length == 1 ? '' : 's'}',
+                            title:
+                                '${habits.length} habit${habits.length == 1 ? '' : 's'}',
                             subtitle: 'Tap a habit to see its history',
                           ),
                         );
@@ -245,7 +262,9 @@ class _CategoryChip extends StatelessWidget {
         label: Text(label),
         selected: selected,
         onSelected: (_) => onSelected(),
-        avatar: color == null ? null : CircleAvatar(backgroundColor: color, radius: 4),
+        avatar: color == null
+            ? null
+            : CircleAvatar(backgroundColor: color, radius: 4),
       ),
     );
   }

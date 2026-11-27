@@ -36,7 +36,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   }
 
   Future<void> _finish() async {
-    final success = await ref.read(authControllerProvider.notifier).completeOnboarding();
+    final success = await ref
+        .read(authControllerProvider.notifier)
+        .completeOnboarding();
     if (!mounted) return;
     if (success) {
       context.go('/home');
@@ -103,8 +105,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         decoration: BoxDecoration(
                           color: index == _page
                               ? theme.colorScheme.primary
-                              : theme.colorScheme.primary.withValues(alpha: 0.22),
-                          borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
+                              : theme.colorScheme.primary.withValues(
+                                  alpha: 0.22,
+                                ),
+                          borderRadius: BorderRadius.circular(
+                            AppSpacing.radiusPill,
+                          ),
                         ),
                       ),
                     ),
@@ -116,7 +122,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         : AppStrings.next,
                     onPressed: _next,
                     loading: state.loading,
-                    icon: _page == AppConfig.onboardingPages - 1 ? Icons.check_rounded : null,
+                    icon: _page == AppConfig.onboardingPages - 1
+                        ? Icons.check_rounded
+                        : null,
                   ),
                 ],
               ),

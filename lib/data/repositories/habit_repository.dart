@@ -15,7 +15,8 @@ class HabitRepository {
 
   final HabitDataSource _dataSource;
 
-  Stream<List<Habit>> watchHabits(String userId) => _dataSource.watchHabits(userId);
+  Stream<List<Habit>> watchHabits(String userId) =>
+      _dataSource.watchHabits(userId);
 
   Future<List<Habit>> getHabits(String userId) => _dataSource.getHabits(userId);
 
@@ -26,7 +27,11 @@ class HabitRepository {
 
   Future<void> updateHabit(Habit habit) => _dataSource.updateHabit(habit);
 
-  Future<void> setActive(String habitId, {required bool isActive, required String userId}) async {
+  Future<void> setActive(
+    String habitId, {
+    required bool isActive,
+    required String userId,
+  }) async {
     final habits = await _dataSource.getHabits(userId);
     final habit = habits.where((item) => item.id == habitId).firstOrNull;
     if (habit == null) return;

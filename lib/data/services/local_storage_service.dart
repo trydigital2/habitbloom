@@ -16,7 +16,9 @@ class LocalStorageService {
     final raw = (await prefs).getString(key);
     if (raw == null || raw.isEmpty) return <String, dynamic>{};
     final decoded = jsonDecode(raw);
-    return decoded is Map ? Map<String, dynamic>.from(decoded) : <String, dynamic>{};
+    return decoded is Map
+        ? Map<String, dynamic>.from(decoded)
+        : <String, dynamic>{};
   }
 
   Future<void> writeMap(String key, Map<String, dynamic> value) async {
@@ -27,7 +29,9 @@ class LocalStorageService {
     final raw = (await prefs).getStringList(key) ?? const <String>[];
     return raw.map((item) {
       final decoded = jsonDecode(item);
-      return decoded is Map ? Map<String, dynamic>.from(decoded) : <String, dynamic>{};
+      return decoded is Map
+          ? Map<String, dynamic>.from(decoded)
+          : <String, dynamic>{};
     }).toList();
   }
 
@@ -55,7 +59,10 @@ class LocalStorageService {
 
   Future<void> removeWhere(String prefix) async {
     final storage = await prefs;
-    final keys = storage.getKeys().where((key) => key.startsWith(prefix)).toList();
+    final keys = storage
+        .getKeys()
+        .where((key) => key.startsWith(prefix))
+        .toList();
     for (final key in keys) {
       await storage.remove(key);
     }

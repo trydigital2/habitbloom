@@ -67,7 +67,9 @@ class AppUser {
       name: (json['name'] ?? '') as String,
       email: (json['email'] ?? '') as String,
       profileImage: json['profileImage'] as String?,
-      createdAt: DateTime.tryParse((json['createdAt'] ?? '').toString()) ?? DateTime.now(),
+      createdAt:
+          DateTime.tryParse((json['createdAt'] ?? '').toString()) ??
+          DateTime.now(),
       onboardingComplete: json['onboardingComplete'] as bool? ?? false,
       notificationsEnabled: json['notificationsEnabled'] as bool? ?? true,
       themeMode: (json['themeMode'] ?? 'system') as String,
@@ -76,10 +78,16 @@ class AppUser {
   }
 
   String get initials {
-    final parts = name.trim().split(RegExp(r'\s+')).where((part) => part.isNotEmpty).toList();
+    final parts = name
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((part) => part.isNotEmpty)
+        .toList();
     if (parts.isEmpty) return 'HB';
     if (parts.length == 1) {
-      return parts.first.substring(0, parts.first.length >= 2 ? 2 : parts.first.length).toUpperCase();
+      return parts.first
+          .substring(0, parts.first.length >= 2 ? 2 : parts.first.length)
+          .toUpperCase();
     }
     return '${parts.first[0]}${parts.last[0]}'.toUpperCase();
   }

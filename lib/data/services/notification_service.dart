@@ -13,7 +13,8 @@ class NotificationService {
   static final NotificationService instance = NotificationService._();
   NotificationService._();
 
-  final FlutterLocalNotificationsPlugin _plugin = FlutterLocalNotificationsPlugin();
+  final FlutterLocalNotificationsPlugin _plugin =
+      FlutterLocalNotificationsPlugin();
   bool _initialized = false;
 
   static const String _channelId = 'habitbloom_reminders';
@@ -33,12 +34,17 @@ class NotificationService {
     );
     await _plugin.initialize(settings: settings);
     await _plugin
-        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
         ?.requestNotificationsPermission();
     _initialized = true;
   }
 
-  Future<void> syncReminders(List<Habit> habits, {required bool enabled}) async {
+  Future<void> syncReminders(
+    List<Habit> habits, {
+    required bool enabled,
+  }) async {
     await initialize();
     for (final habit in habits) {
       if (enabled && habit.reminderEnabled && habit.reminderTime != null) {
@@ -117,16 +123,31 @@ class NotificationService {
   DateTime _nextOccurrence(int weekday, TimeOfDay time) {
     final now = DateTime.now();
     var delta = (weekday - now.weekday + 7) % 7;
-    var date = DateTime(now.year, now.month, now.day + delta, time.hour, time.minute);
+    var date = DateTime(
+      now.year,
+      now.month,
+      now.day + delta,
+      time.hour,
+      time.minute,
+    );
     if (date.isBefore(now)) {
       delta += 7;
-      date = DateTime(now.year, now.month, now.day + delta, time.hour, time.minute);
+      date = DateTime(
+        now.year,
+        now.month,
+        now.day + delta,
+        time.hour,
+        time.minute,
+      );
     }
     return date;
   }
 
   int _notificationId(String habitId, int weekday) {
-    final hash = habitId.codeUnits.fold<int>(0, (value, code) => (value * 31 + code) & 0x7fffffff);
+    final hash = habitId.codeUnits.fold<int>(
+      0,
+      (value, code) => (value * 31 + code) & 0x7fffffff,
+    );
     return (hash + weekday * 1009) % 1000000000;
   }
 }

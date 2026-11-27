@@ -14,7 +14,8 @@ class ResetPasswordScreen extends ConsumerStatefulWidget {
   const ResetPasswordScreen({super.key});
 
   @override
-  ConsumerState<ResetPasswordScreen> createState() => _ResetPasswordScreenState();
+  ConsumerState<ResetPasswordScreen> createState() =>
+      _ResetPasswordScreenState();
 }
 
 class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
@@ -44,7 +45,9 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
 
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
-    final success = await ref.read(authControllerProvider.notifier).resetPassword(
+    final success = await ref
+        .read(authControllerProvider.notifier)
+        .resetPassword(
           email: _emailController.text.trim(),
           code: _codeController.text.trim(),
           newPassword: _passwordController.text,
@@ -90,7 +93,9 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
               suffix: IconButton(
                 onPressed: () => setState(() => _obscure = !_obscure),
                 icon: Icon(
-                  _obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+                  _obscure
+                      ? Icons.visibility_outlined
+                      : Icons.visibility_off_outlined,
                 ),
               ),
             ),
@@ -100,10 +105,8 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
               label: 'Confirm new password',
               prefixIcon: Icons.lock_reset_rounded,
               obscureText: _obscure,
-              validator: (value) => Validators.confirmPassword(
-                value,
-                _passwordController.text,
-              ),
+              validator: (value) =>
+                  Validators.confirmPassword(value, _passwordController.text),
             ),
             const SizedBox(height: AppSpacing.xl),
             PrimaryButton(

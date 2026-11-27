@@ -94,7 +94,13 @@ class _RingPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth
       ..strokeCap = StrokeCap.round;
-    canvas.drawArc(rect.deflate(strokeWidth / 2), 0, math.pi * 2, false, background);
+    canvas.drawArc(
+      rect.deflate(strokeWidth / 2),
+      0,
+      math.pi * 2,
+      false,
+      background,
+    );
     if (progress > 0) {
       canvas.drawArc(
         rect.deflate(strokeWidth / 2),
