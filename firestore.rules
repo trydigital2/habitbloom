@@ -1,0 +1,79 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function hasOnlyFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function isNonEmptyString(field) {
+      return request.resource.data[field] is string && request.resource.data[field].size() > 0;
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId)
+        && hasOnlyFields(['id', 'name', 'email', 'profileImage', 'createdAt', 'onboardingComplete', 'notificationsEnabled', 'themeMode', 'fcmToken'])
+        && isNonEmptyString('name')
+        && isNonEmptyString('email')
+        && request.resource.data.createdAt is string;
+      allow update: if isOwner(userId)
+        && request.resource.data.id == userId
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isOwner(userId);
+    }
+
+    match /habits/{habitId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.id == habitId
+        && hasOnlyFields(['id', 'userId', 'title', 'description', 'category', 'frequency', 'selectedDays', 'reminderTime', 'reminderEnabled', 'icon', 'color', 'createdAt', 'isActive', 'goal'])
+        && isNonEmptyString('title')
+        && request.resource.data.title.size() <= 60
+        && request.resource.data.selectedDays is list
+        && request.resource.data.isActive is bool;
+      allow update: if isSignedIn()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.id == habitId;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    match /habit_logs/{logId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.id == logId
+        && hasOnlyFields(['id', 'habitId', 'userId', 'completionDate', 'isCompleted', 'completedAt'])
+        && request.resource.data.isCompleted is bool
+        && request.resource.data.completionDate is string;
+      allow update: if isSignedIn()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.habitId == resource.data.habitId
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.completionDate == resource.data.completionDate;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    match /achievements/{achievementId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.id == achievementId
+        && hasOnlyFields(['id', 'userId', 'achievementType', 'unlockedAt', 'title', 'description', 'icon', 'color'])
+        && request.resource.data.achievementType is string;
+      allow update: if false;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+  }
+}
