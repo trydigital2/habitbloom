@@ -1,5 +1,7 @@
 # HabitBloom
 
+[![Flutter CI](https://github.com/trydigital2/habitbloom/actions/workflows/flutter.yml/badge.svg)](https://github.com/trydigital2/habitbloom/actions/workflows/flutter.yml)
+
 HabitBloom is a polished Flutter habit tracker designed to turn small daily actions into lasting routines. It combines streak-aware tracking, gentle reminders, progress analytics, achievements, and a calm green-and-white interface.
 
 **Version:** 1.0.0
