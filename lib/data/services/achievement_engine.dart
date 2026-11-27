@@ -18,8 +18,9 @@ class AchievementEngine {
     final activeHabits = habits.where((habit) => habit.isActive).toList();
 
     if (habits.isNotEmpty) candidates.add(AchievementType.firstHabit);
-    if (logs.any((log) => log.isCompleted))
+    if (logs.any((log) => log.isCompleted)) {
       candidates.add(AchievementType.firstCompletion);
+    }
     if (activeHabits.length >= 10) candidates.add(AchievementType.tenHabits);
 
     final completionMap = <String, Set<String>>{};

@@ -252,8 +252,9 @@ class _CompletionLineChart extends StatelessWidget {
               reservedSize: 28,
               getTitlesWidget: (value, meta) {
                 final index = value.round();
-                if (index < 0 || index >= data.length)
+                if (index < 0 || index >= data.length) {
                   return const SizedBox.shrink();
+                }
                 final label = data.length <= 7
                     ? HabitCatalog.weekdayLabel(data[index].date.weekday)
                     : '${data[index].date.day}';
@@ -328,8 +329,9 @@ class _DailyBarChart extends StatelessWidget {
               reservedSize: 30,
               getTitlesWidget: (value, meta) {
                 final index = value.round();
-                if (index < 0 || index >= data.length)
+                if (index < 0 || index >= data.length) {
                   return const SizedBox.shrink();
+                }
                 return Padding(
                   padding: const EdgeInsets.only(top: 6),
                   child: Text(

@@ -250,8 +250,9 @@ class LocalAuthService implements AuthService {
         break;
       }
     }
-    if (record == null)
+    if (record == null) {
       throw const AuthException('Email or password is incorrect');
+    }
     final salt = (record['salt'] as String?) ?? '';
     final hash = _hash(salt, password);
     if (record['passwordHash'] != hash) {
@@ -331,8 +332,9 @@ class LocalAuthService implements AuthService {
         break;
       }
     }
-    if (match == null)
+    if (match == null) {
       throw const AuthException('No account found for this email');
+    }
     final code =
         (100000 + DateTime.now().microsecondsSinceEpoch.remainder(900000))
             .toString();
@@ -359,8 +361,9 @@ class LocalAuthService implements AuthService {
         break;
       }
     }
-    if (match == null)
+    if (match == null) {
       throw const AuthException('No account found for this email');
+    }
     final savedCode = match.value['resetCode'] as String?;
     final expiresAt = match.value['resetCodeExpiresAt'] as int? ?? 0;
     if (savedCode != code.trim() ||

@@ -11,8 +11,9 @@ import 'mutation_state.dart';
 
 final achievementsProvider = StreamProvider<List<Achievement>>((ref) {
   final user = ref.watch(currentUserProvider);
-  if (user == null)
+  if (user == null) {
     return Stream<List<Achievement>>.value(const <Achievement>[]);
+  }
   return ref.watch(achievementRepositoryProvider).watchAchievements(user.id);
 });
 

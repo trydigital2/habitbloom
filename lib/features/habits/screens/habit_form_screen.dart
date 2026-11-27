@@ -166,10 +166,12 @@ class _HabitFormState extends ConsumerState<_HabitForm> {
               hint: 'e.g. Drink 8 glasses of water',
               prefixIcon: Icons.edit_rounded,
               validator: (value) {
-                if (value == null || value.trim().isEmpty)
+                if (value == null || value.trim().isEmpty) {
                   return 'Give your habit a name';
-                if (value.trim().length > 60)
+                }
+                if (value.trim().length > 60) {
                   return 'Keep it under 60 characters';
+                }
                 return null;
               },
             ),
