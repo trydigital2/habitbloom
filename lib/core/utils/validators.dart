@@ -17,7 +17,11 @@ class Validators {
   static String? email(String? value) {
     final requiredError = required(value, 'Email');
     if (requiredError != null) return requiredError;
-    final pattern = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
+    final pattern = RegExp(
+      r'^[A-Za-z0-9.!#$%&*+/=?^_`{|}~-]+@[A-Za-z0-9]'
+      r'(?:[A-Za-z0-9-]*[A-Za-z0-9])?'
+      r'(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+$',
+    );
     if (!pattern.hasMatch(value!.trim())) return 'Enter a valid email address';
     return null;
   }
@@ -50,6 +54,22 @@ class Validators {
     if (value == null) return null;
     if (value.trim().length > AppConfig.maxDescriptionLength) {
       return 'Description must be ${AppConfig.maxDescriptionLength} characters or fewer';
+    }
+    return null;
+  }
+
+  static String? habitGoal(String? value) {
+    if (value == null) return null;
+    if (value.trim().length > AppConfig.maxGoalLength) {
+      return 'Goal must be ${AppConfig.maxGoalLength} characters or fewer';
+    }
+    return null;
+  }
+
+  static String? maxLength(String? value, int max, String label) {
+    if (value == null) return null;
+    if (value.trim().length > max) {
+      return '$label must be $max characters or fewer';
     }
     return null;
   }
