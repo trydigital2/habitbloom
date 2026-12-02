@@ -28,4 +28,28 @@ extension AppResultX<T> on AppResult<T> {
     ResultSuccess() => null,
     ResultFailure(:final message) => message,
   };
+
+  R fold<R>({
+    required R Function(T data) onSuccess,
+    required R Function(String message) onFailure,
+  }) {
+    return switch (this) {
+      ResultSuccess(:final data) => onSuccess(data),
+      ResultFailure(:final message) => onFailure(message),
+    };
+  }
+
+  AppResult<R> map<R>(R Function(T data) transform) {
+    return switch (this) {
+      ResultSuccess(:final data) => AppResult<R>.success(transform(data)),
+      ResultFailure(:final message) => AppResult<R>.failure(message),
+    };
+  }
+
+  AppResult<T> onFailure(void Function(String message) callback) {
+    if (this case ResultFailure(:final message)) {
+      callback(message);
+    }
+    return this;
+  }
 }
