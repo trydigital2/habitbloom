@@ -51,7 +51,9 @@ class HabitController extends StateNotifier<MutationState> {
     if (current == null) return false;
     final habits = _ref.read(habitsProvider).valueOrNull ?? const <Habit>[];
     if (habits.length >= AppConfig.maxHabits) {
-      state = const MutationState(error: 'You can maintain up to 30 habits');
+      state = MutationState(
+        error: 'You can maintain up to ${AppConfig.maxHabits} habits',
+      );
       return false;
     }
     return _run(() async {
