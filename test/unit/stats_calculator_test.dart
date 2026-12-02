@@ -34,6 +34,9 @@ void main() {
     expect(summary.activeHabits, 1);
     expect(summary.insights.single.currentStreak, 7);
     expect(summary.insights.single.completionRate, closeTo(7 / 30, 0.001));
+    expect(summary.perfectDays, 7);
+    expect(summary.hasActivity, isTrue);
+    expect(summary.averageDailyRate, closeTo(7 / 30, 0.001));
   });
 
   test('missed and best habit lists are populated from history', () {

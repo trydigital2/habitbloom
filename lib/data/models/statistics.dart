@@ -13,6 +13,8 @@ class DailyProgress {
 
   double get rate => scheduled == 0 ? 0 : completed / scheduled;
   int get missed => scheduled - completed;
+  int get completionPercent => (rate * 100).round();
+  bool get isPerfect => scheduled > 0 && completed == scheduled;
 
   Map<String, dynamic> toJson() => <String, dynamic>{
     'date': date.toIso8601String(),
@@ -77,6 +79,17 @@ class StatisticsSummary {
     return monthly.fold<double>(0, (sum, item) => sum + item.rate) /
         monthly.length;
   }
+
+  double get averageDailyRate {
+    if (daily.isEmpty) return 0;
+    return daily.fold<double>(0, (sum, item) => sum + item.rate) / daily.length;
+  }
+
+  int get perfectDays => daily.where((item) => item.isPerfect).length;
+
+  int get missedDays => daily.fold<int>(0, (sum, item) => sum + item.missed);
+
+  bool get hasActivity => totalCompletions > 0;
 
   int get currentStreak {
     int best = 0;
