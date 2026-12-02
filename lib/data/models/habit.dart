@@ -84,6 +84,23 @@ class Habit {
     }
   }
 
+  bool get isDaily => frequency == HabitFrequency.daily;
+
+  bool get isEveryDay => isDaily || selectedDays.length == 7;
+
+  int get scheduledDaysPerWeek => isDaily ? 7 : selectedDays.length;
+
+  DateTime? nextScheduledDay(DateTime from) {
+    final created = DateUtilsX.startOfDay(createdAt);
+    var cursor = DateUtilsX.startOfDay(from);
+    if (cursor.isBefore(created)) cursor = created;
+    for (var offset = 0; offset < 8; offset++) {
+      final day = DateUtilsX.addDays(cursor, offset);
+      if (isScheduledOn(day)) return day;
+    }
+    return null;
+  }
+
   String get scheduleLabel {
     switch (frequency) {
       case HabitFrequency.daily:
