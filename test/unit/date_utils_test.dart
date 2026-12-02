@@ -77,4 +77,31 @@ void main() {
     expect(DateUtilsX.daysInMonth(2024, DateTime.february), 29);
     expect(DateUtilsX.daysInMonth(2026, DateTime.february), 28);
   });
+
+  test('reminder time parsing clamps out-of-range values', () {
+    final clamped = DateUtilsX.timeFromString('99:99');
+
+    expect(clamped.hour, 23);
+    expect(clamped.minute, 59);
+    expect(DateUtilsX.timeFromString('bad:30').hour, 8);
+    expect(DateUtilsX.timeFromString('12:bad').minute, 0);
+  });
+
+  test('daysBetween counts calendar days in both directions', () {
+    final start = DateTime(2026, 11, 25, 23, 30);
+    final end = DateTime(2026, 11, 28, 1, 15);
+
+    expect(DateUtilsX.daysBetween(start, end), 3);
+    expect(DateUtilsX.daysBetween(end, start), -3);
+    expect(DateUtilsX.daysBetween(start, start), 0);
+  });
+
+  test('isToday and isWeekend inspect the reference date', () {
+    final now = DateTime.now();
+
+    expect(DateUtilsX.isToday(now), isTrue);
+    expect(DateUtilsX.isToday(DateTime(2000)), isFalse);
+    expect(DateUtilsX.isWeekend(DateTime(2026, 11, 28)), isTrue);
+    expect(DateUtilsX.isWeekend(DateTime(2026, 11, 27)), isFalse);
+  });
 }

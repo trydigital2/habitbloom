@@ -48,18 +48,29 @@ class DateUtilsX {
     return start.subtract(Duration(days: delta));
   }
 
+  static bool isToday(DateTime date) => isSameDay(date, DateTime.now());
+
+  static bool isWeekend(DateTime date) =>
+      date.weekday == DateTime.saturday || date.weekday == DateTime.sunday;
+
+  static int daysBetween(DateTime start, DateTime end) {
+    final from = DateTime.utc(start.year, start.month, start.day);
+    final to = DateTime.utc(end.year, end.month, end.day);
+    return to.difference(from).inDays;
+  }
+
   static List<DateTime> lastNDays(int count, {DateTime? end}) {
     final last = startOfDay(end ?? DateTime.now());
     return List<DateTime>.generate(
       count,
-      (index) => last.subtract(Duration(days: count - 1 - index)),
+      (index) => addDays(last, index - (count - 1)),
     );
   }
 
   static List<DateTime> daysInRange(DateTime start, DateTime end) {
     final first = startOfDay(start);
     final last = startOfDay(end);
-    final days = last.difference(first).inDays;
+    final days = daysBetween(first, last);
     if (days < 0) return const <DateTime>[];
     return List<DateTime>.generate(days + 1, (index) => addDays(first, index));
   }
@@ -89,14 +100,21 @@ class DateUtilsX {
   static TimeOfDay timeFromString(String value) {
     final parts = value.split(':');
     if (parts.length != 2) return const TimeOfDay(hour: 8, minute: 0);
+    final hour = int.tryParse(parts.first);
+    final minute = int.tryParse(parts.last);
+    if (hour == null || minute == null) {
+      return const TimeOfDay(hour: 8, minute: 0);
+    }
     return TimeOfDay(
-      hour: int.tryParse(parts.first) ?? 8,
-      minute: int.tryParse(parts.last) ?? 0,
+      hour: hour.clamp(0, 23).toInt(),
+      minute: minute.clamp(0, 59).toInt(),
     );
   }
 
   static String timeToString(TimeOfDay time) {
-    return '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}';
+    final hour = time.hour.clamp(0, 23).toInt();
+    final minute = time.minute.clamp(0, 59).toInt();
+    return '${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}';
   }
 
   static List<int> normalizedWeekdays(Iterable<int> days) {
