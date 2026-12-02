@@ -1,3 +1,5 @@
+import '../../core/utils/json_utils.dart';
+
 class HabitLog {
   const HabitLog({
     required this.id,
@@ -44,14 +46,12 @@ class HabitLog {
 
   factory HabitLog.fromJson(Map<String, dynamic> json) {
     return HabitLog(
-      id: (json['id'] ?? json['logId'] ?? '') as String,
-      habitId: (json['habitId'] ?? '') as String,
-      userId: (json['userId'] ?? '') as String,
-      completionDate: (json['completionDate'] ?? '') as String,
-      isCompleted: json['isCompleted'] as bool? ?? true,
-      completedAt:
-          DateTime.tryParse((json['completedAt'] ?? '').toString()) ??
-          DateTime.now(),
+      id: JsonX.asString(json['id'] ?? json['logId']),
+      habitId: JsonX.asString(json['habitId']),
+      userId: JsonX.asString(json['userId']),
+      completionDate: JsonX.asString(json['completionDate']),
+      isCompleted: JsonX.asBool(json['isCompleted'], true),
+      completedAt: JsonX.asDateTime(json['completedAt']),
     );
   }
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/utils/json_utils.dart';
 import 'enums.dart';
 
 class AchievementDefinition {
@@ -149,24 +150,23 @@ class Achievement {
 
   factory Achievement.fromJson(Map<String, dynamic> json) {
     final type = AchievementType.from(
-      (json['achievementType'] ?? json['type'] ?? '').toString(),
+      JsonX.asString(json['achievementType'] ?? json['type']),
     );
     final definition = Achievement.definition(type);
+    final userId = JsonX.asString(json['userId']);
     return Achievement(
-      id:
-          (json['id'] ??
-                  json['achievementId'] ??
-                  "${json['userId']}_${type.value}")
-              as String,
-      userId: (json['userId'] ?? '') as String,
+      id: JsonX.asString(
+        json['id'] ?? json['achievementId'] ?? '${userId}_${type.value}',
+      ),
+      userId: userId,
       type: type,
-      unlockedAt:
-          DateTime.tryParse((json['unlockedAt'] ?? '').toString()) ??
-          DateTime.now(),
-      title: (json['title'] ?? definition.title) as String,
-      description: (json['description'] ?? definition.description) as String,
-      icon: (json['icon'] ?? definition.icon) as String,
-      colorValue: (json['color'] as int?) ?? definition.colorValue,
+      unlockedAt: JsonX.asDateTime(json['unlockedAt']),
+      title: JsonX.asString(json['title'], definition.title),
+      description: JsonX.asString(json['description'], definition.description),
+      icon: JsonX.asString(json['icon'], definition.icon),
+      colorValue: json['color'] == null
+          ? definition.colorValue
+          : JsonX.asInt(json['color'], definition.colorValue),
     );
   }
 

@@ -1,5 +1,6 @@
 import '../../core/constants/habit_catalog.dart';
 import '../../core/utils/date_utils.dart';
+import '../../core/utils/json_utils.dart';
 import 'enums.dart';
 
 class Habit {
@@ -112,28 +113,28 @@ class Habit {
   };
 
   factory Habit.fromJson(Map<String, dynamic> json) {
-    final rawDays = json['selectedDays'];
-    final days = rawDays is List
-        ? rawDays.map((day) => int.tryParse(day.toString()) ?? 0).toList()
-        : <int>[];
+    final reminderTime = JsonX.asStringOrNull(json['reminderTime']);
     return Habit(
-      id: (json['id'] ?? json['habitId'] ?? '') as String,
-      userId: (json['userId'] ?? '') as String,
-      title: (json['title'] ?? '') as String,
-      description: (json['description'] ?? '') as String,
-      category: (json['category'] ?? HabitCatalog.defaultCategory) as String,
-      frequency: HabitFrequency.from((json['frequency'] ?? 'daily') as String),
-      selectedDays: DateUtilsX.normalizedWeekdays(days),
-      reminderTime: json['reminderTime'] as String?,
-      reminderEnabled:
-          json['reminderEnabled'] as bool? ?? json['reminderTime'] != null,
-      icon: (json['icon'] ?? HabitCatalog.defaultIcon) as String,
-      colorValue: (json['color'] as int?) ?? 0,
-      createdAt:
-          DateTime.tryParse((json['createdAt'] ?? '').toString()) ??
-          DateTime.now(),
-      isActive: json['isActive'] as bool? ?? true,
-      goal: (json['goal'] ?? '') as String,
+      id: JsonX.asString(json['id'] ?? json['habitId']),
+      userId: JsonX.asString(json['userId']),
+      title: JsonX.asString(json['title']),
+      description: JsonX.asString(json['description']),
+      category: JsonX.asString(json['category'], HabitCatalog.defaultCategory),
+      frequency: HabitFrequency.from(
+        JsonX.asString(json['frequency'], 'daily'),
+      ),
+      selectedDays: DateUtilsX.normalizedWeekdays(
+        JsonX.asIntList(json['selectedDays']),
+      ),
+      reminderTime: reminderTime,
+      reminderEnabled: json['reminderEnabled'] == null
+          ? reminderTime != null
+          : JsonX.asBool(json['reminderEnabled']),
+      icon: JsonX.asString(json['icon'], HabitCatalog.defaultIcon),
+      colorValue: JsonX.asInt(json['color']),
+      createdAt: JsonX.asDateTime(json['createdAt']),
+      isActive: JsonX.asBool(json['isActive'], true),
+      goal: JsonX.asString(json['goal']),
     );
   }
 

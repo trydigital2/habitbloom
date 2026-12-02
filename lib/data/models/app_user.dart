@@ -1,3 +1,5 @@
+import '../../core/utils/json_utils.dart';
+
 class AppUser {
   const AppUser({
     required this.id,
@@ -63,17 +65,15 @@ class AppUser {
 
   factory AppUser.fromJson(Map<String, dynamic> json) {
     return AppUser(
-      id: (json['id'] ?? json['userId'] ?? '') as String,
-      name: (json['name'] ?? '') as String,
-      email: (json['email'] ?? '') as String,
-      profileImage: json['profileImage'] as String?,
-      createdAt:
-          DateTime.tryParse((json['createdAt'] ?? '').toString()) ??
-          DateTime.now(),
-      onboardingComplete: json['onboardingComplete'] as bool? ?? false,
-      notificationsEnabled: json['notificationsEnabled'] as bool? ?? true,
-      themeMode: (json['themeMode'] ?? 'system') as String,
-      fcmToken: json['fcmToken'] as String?,
+      id: JsonX.asString(json['id'] ?? json['userId']),
+      name: JsonX.asString(json['name']),
+      email: JsonX.asString(json['email']),
+      profileImage: JsonX.asStringOrNull(json['profileImage']),
+      createdAt: JsonX.asDateTime(json['createdAt']),
+      onboardingComplete: JsonX.asBool(json['onboardingComplete']),
+      notificationsEnabled: JsonX.asBool(json['notificationsEnabled'], true),
+      themeMode: JsonX.asString(json['themeMode'], 'system'),
+      fcmToken: JsonX.asStringOrNull(json['fcmToken']),
     );
   }
 
