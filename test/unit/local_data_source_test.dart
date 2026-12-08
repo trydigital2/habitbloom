@@ -52,4 +52,19 @@ void main() {
     expect(await source.getUser('user-1'), isNull);
     expect(await source.getHabits('user-2'), hasLength(1));
   });
+
+  test('generated habit ids are unique', () async {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    final source = LocalDataSource();
+    final ids = <String>[];
+    for (var index = 0; index < 50; index++) {
+      ids.add(
+        await source.addHabit(
+          Habit.create(userId: 'user-1', title: 'Walk $index'),
+        ),
+      );
+    }
+
+    expect(ids.toSet(), hasLength(ids.length));
+  });
 }

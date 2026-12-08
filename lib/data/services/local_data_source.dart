@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../../core/utils/id_generator.dart';
 import '../models/achievement.dart';
 import '../models/app_user.dart';
 import '../models/habit.dart';
@@ -263,7 +264,5 @@ class LocalDataSource implements HabitDataSource {
     );
   }
 
-  String _newId() =>
-      DateTime.now().microsecondsSinceEpoch.toString() +
-      DateTime.now().millisecondsSinceEpoch.remainder(100000).toString();
+  String _newId() => IdGenerator.newId();
 }
