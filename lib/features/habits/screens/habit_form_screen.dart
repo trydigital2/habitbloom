@@ -5,7 +5,8 @@ import 'package:go_router/go_router.dart';
 import '../../../core/constants/app_spacing.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/constants/habit_catalog.dart';
-import '../../../core/utils/date_utils.dart';
+import '../../../core/config/app_config.dart';
+import '../../../core/utils/validators.dart';
 import '../../../data/models/enums.dart';
 import '../../../data/models/habit.dart';
 import '../../../providers/auth_provider.dart';
@@ -165,15 +166,7 @@ class _HabitFormState extends ConsumerState<_HabitForm> {
               label: AppStrings.habitName,
               hint: 'e.g. Drink 8 glasses of water',
               prefixIcon: Icons.edit_rounded,
-              validator: (value) {
-                if (value == null || value.trim().isEmpty) {
-                  return 'Give your habit a name';
-                }
-                if (value.trim().length > 60) {
-                  return 'Keep it under 60 characters';
-                }
-                return null;
-              },
+              validator: Validators.habitTitle,
             ),
             const SizedBox(height: AppSpacing.md),
             AppTextField(
@@ -182,6 +175,8 @@ class _HabitFormState extends ConsumerState<_HabitForm> {
               hint: 'Why does this habit matter to you?',
               prefixIcon: Icons.notes_rounded,
               maxLines: 3,
+              maxLength: AppConfig.maxDescriptionLength,
+              validator: Validators.habitDescription,
             ),
             const SizedBox(height: AppSpacing.md),
             AppTextField(
@@ -189,6 +184,8 @@ class _HabitFormState extends ConsumerState<_HabitForm> {
               label: 'Goal (optional)',
               hint: 'e.g. 30 minutes or 2 liters',
               prefixIcon: Icons.track_changes_rounded,
+              maxLength: AppConfig.maxGoalLength,
+              validator: Validators.habitGoal,
             ),
             const SizedBox(height: AppSpacing.xxl),
             SectionHeader(
@@ -252,7 +249,8 @@ class _HabitFormState extends ConsumerState<_HabitForm> {
                       } else {
                         _days.add(day);
                       }
-                      _days = DateUtilsX.normalizedWeekdays(_days);
+                      final unique = _days.toSet().toList()..sort();
+                      _days = unique;
                     }),
                   );
                 }).toList(),
