@@ -47,7 +47,10 @@ class NotificationService {
   }) async {
     await initialize();
     for (final habit in habits) {
-      if (enabled && habit.reminderEnabled && habit.reminderTime != null) {
+      if (enabled &&
+          habit.isActive &&
+          habit.reminderEnabled &&
+          habit.reminderTime != null) {
         await scheduleHabitReminder(habit);
       } else {
         await cancelHabitReminder(habit.id);
@@ -56,8 +59,11 @@ class NotificationService {
   }
 
   Future<void> scheduleHabitReminder(Habit habit) async {
-    if (habit.reminderTime == null) return;
     await initialize();
+    await cancelHabitReminder(habit.id);
+    if (!habit.isActive || !habit.reminderEnabled || habit.reminderTime == null) {
+      return;
+    }
     final time = DateUtilsX.timeFromString(habit.reminderTime!);
     final days = habit.frequency == HabitFrequency.daily
         ? HabitCatalog.allWeekdays
