@@ -253,9 +253,7 @@ class _ChangePasswordCardState extends ConsumerState<_ChangePasswordCard> {
             expanded: false,
             loading: _sending || widget.authLoading,
             onPressed: () async {
-              final error = Validators.validateOrThrow(
-                Validators.email(_controller.text),
-              );
+              final error = Validators.email(_controller.text);
               if (error != null) {
                 ScaffoldMessenger.of(
                   context,
