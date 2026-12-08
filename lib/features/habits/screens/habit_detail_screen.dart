@@ -313,8 +313,10 @@ class HabitDetailScreen extends ConsumerWidget {
       body: AppStrings.deleteHabitBody,
     );
     if (!confirmed) return;
-    await ref.read(habitControllerProvider.notifier).deleteHabit(habit.id);
-    if (ref.context.mounted) ref.context.go('/habits');
+    final deleted = await ref
+        .read(habitControllerProvider.notifier)
+        .deleteHabit(habit.id);
+    if (deleted && ref.context.mounted) ref.context.go('/habits');
   }
 }
 
