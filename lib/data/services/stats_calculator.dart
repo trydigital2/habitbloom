@@ -45,8 +45,13 @@ class StatsCalculator {
         days: days,
       );
       final completedDays = days
-          .where((day) => completions.contains(DateUtilsX.dateKey(day)))
+          .where(
+            (day) =>
+                habit.isScheduledOn(day) &&
+                completions.contains(DateUtilsX.dateKey(day)),
+          )
           .length;
+      final missedDays = scheduledDays - completedDays;
       return HabitInsight(
         habit: habit,
         currentStreak: StreakCalculator.currentStreak(
@@ -61,7 +66,7 @@ class StatsCalculator {
         ),
         completionRate: scheduledDays == 0 ? 0 : completedDays / scheduledDays,
         totalCompletions: completions.length,
-        missedDays: scheduledDays - completedDays,
+        missedDays: missedDays < 0 ? 0 : missedDays,
         lastCompleted: StreakCalculator.lastCompletion(
           completionDates: completions,
         ),

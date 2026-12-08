@@ -1,4 +1,5 @@
 import 'package:hibitbloom/core/utils/date_utils.dart';
+import 'package:hibitbloom/data/models/enums.dart';
 import 'package:hibitbloom/data/models/habit.dart';
 import 'package:hibitbloom/data/models/habit_log.dart';
 import 'package:hibitbloom/data/services/stats_calculator.dart';
@@ -73,5 +74,34 @@ void main() {
       summary.missedHabits.map((item) => item.habit.id),
       containsAll(<String>[consistent.id, inconsistent.id]),
     );
+  });
+
+  test('off-schedule completions do not create negative missed days', () {
+    final today = DateTime(2026, 11, 27);
+    final weekly = Habit.create(
+      userId: 'user-1',
+      title: 'Gym',
+      createdAt: DateUtilsX.addDays(today, -40),
+      frequency: HabitFrequency.weekly,
+      selectedDays: <int>[DateTime.monday, DateTime.wednesday, DateTime.friday],
+    );
+    final logs = <HabitLog>[
+      HabitLog.completed(
+        userId: 'user-1',
+        habitId: weekly.id,
+        dateKey: DateUtilsX.dateKey(DateUtilsX.addDays(today, -1)),
+      ),
+    ];
+
+    final summary = StatsCalculator.calculate(
+      habits: <Habit>[weekly],
+      logs: logs,
+      today: today,
+    );
+
+    final insight = summary.insights.single;
+    expect(insight.completionRate, 0);
+    expect(insight.missedDays, greaterThanOrEqualTo(0));
+    expect(summary.totalCompletions, 0);
   });
 }
