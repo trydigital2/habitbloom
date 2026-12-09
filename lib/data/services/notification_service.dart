@@ -61,7 +61,9 @@ class NotificationService {
   Future<void> scheduleHabitReminder(Habit habit) async {
     await initialize();
     await cancelHabitReminder(habit.id);
-    if (!habit.isActive || !habit.reminderEnabled || habit.reminderTime == null) {
+    if (!habit.isActive ||
+        !habit.reminderEnabled ||
+        habit.reminderTime == null) {
       return;
     }
     final time = DateUtilsX.timeFromString(habit.reminderTime!);
