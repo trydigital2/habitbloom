@@ -13,6 +13,8 @@ class DateUtilsX {
 
   static DateTime dateFromKey(String key) => _dateKeyFormat.parse(key);
 
+  static DateTime? tryDateFromKey(String key) => _dateKeyFormat.tryParse(key);
+
   static DateTime startOfDay(DateTime date) =>
       DateTime(date.year, date.month, date.day);
 

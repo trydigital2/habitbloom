@@ -104,4 +104,10 @@ void main() {
     expect(DateUtilsX.isWeekend(DateTime(2026, 11, 28)), isTrue);
     expect(DateUtilsX.isWeekend(DateTime(2026, 11, 27)), isFalse);
   });
+
+  test('tryDateFromKey returns null for malformed keys', () {
+    expect(DateUtilsX.tryDateFromKey('2026-11-27'), DateTime(2026, 11, 27));
+    expect(DateUtilsX.tryDateFromKey('not-a-date'), isNull);
+    expect(DateUtilsX.tryDateFromKey(''), isNull);
+  });
 }

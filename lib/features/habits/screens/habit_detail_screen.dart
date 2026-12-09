@@ -237,44 +237,42 @@ class HabitDetailScreen extends ConsumerWidget {
               ),
             )
           else
-            ...logs
-                .take(12)
-                .map(
-                  (log) => Padding(
-                    padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                    child: AppCard(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.md,
-                        vertical: AppSpacing.sm,
-                      ),
-                      child: ListTile(
-                        contentPadding: EdgeInsets.zero,
-                        leading: Icon(
-                          Icons.check_circle_rounded,
-                          color: HabitCatalog.category(habit.category).color,
-                        ),
-                        title: Text(
-                          DateUtilsX.formatFullDate(
-                            DateUtilsX.dateFromKey(log.completionDate),
-                          ),
-                        ),
-                        subtitle: Text(
-                          'Completed at ${DateUtilsX.formatDisplayTime(log.completedAt)}',
-                        ),
-                        trailing: IconButton(
-                          tooltip: 'Undo',
-                          icon: const Icon(Icons.undo_rounded),
-                          onPressed: () => ref
-                              .read(trackingControllerProvider.notifier)
-                              .undo(
-                                habit,
-                                DateUtilsX.dateFromKey(log.completionDate),
-                              ),
-                        ),
-                      ),
+            ...logs.take(12).map((log) {
+              final completedOn = DateUtilsX.tryDateFromKey(log.completionDate);
+              return Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                child: AppCard(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.md,
+                    vertical: AppSpacing.sm,
+                  ),
+                  child: ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(
+                      Icons.check_circle_rounded,
+                      color: HabitCatalog.category(habit.category).color,
+                    ),
+                    title: Text(
+                      completedOn == null
+                          ? log.completionDate
+                          : DateUtilsX.formatFullDate(completedOn),
+                    ),
+                    subtitle: Text(
+                      'Completed at ${DateUtilsX.formatDisplayTime(log.completedAt)}',
+                    ),
+                    trailing: IconButton(
+                      tooltip: 'Undo',
+                      icon: const Icon(Icons.undo_rounded),
+                      onPressed: completedOn == null
+                          ? null
+                          : () => ref
+                                .read(trackingControllerProvider.notifier)
+                                .undo(habit, completedOn),
                     ),
                   ),
                 ),
+              );
+            }),
         ],
       ),
       bottomNavigationBar: isScheduledToday && habit.isActive

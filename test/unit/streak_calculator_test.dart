@@ -60,6 +60,23 @@ void main() {
     );
   });
 
+  test('last completion ignores malformed stored dates', () {
+    expect(
+      StreakCalculator.lastCompletion(
+        completionDates: const <String>{'2026-11-26', 'bad', '2026-11-27'},
+      ),
+      DateTime(2026, 11, 27),
+    );
+    expect(
+      StreakCalculator.lastCompletion(completionDates: const <String>{'bad'}),
+      isNull,
+    );
+    expect(
+      StreakCalculator.lastCompletion(completionDates: const <String>{}),
+      isNull,
+    );
+  });
+
   test('custom schedule ignores rest days', () {
     final today = DateTime(2026, 11, 27);
     final habit = Habit.create(

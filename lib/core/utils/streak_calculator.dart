@@ -77,9 +77,13 @@ class StreakCalculator {
   }
 
   static DateTime? lastCompletion({required Set<String> completionDates}) {
-    if (completionDates.isEmpty) return null;
-    final dates = completionDates.map(DateUtilsX.dateFromKey).toList()..sort();
-    return dates.last;
+    DateTime? latest;
+    for (final key in completionDates) {
+      final date = DateUtilsX.tryDateFromKey(key);
+      if (date == null) continue;
+      if (latest == null || date.isAfter(latest)) latest = date;
+    }
+    return latest;
   }
 
   static int scheduledDaysInRange({
