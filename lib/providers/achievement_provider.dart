@@ -5,8 +5,6 @@ import '../data/models/enums.dart';
 import '../data/services/achievement_engine.dart';
 import 'auth_provider.dart';
 import 'core_providers.dart';
-import 'habits_provider.dart';
-import 'logs_provider.dart';
 import 'mutation_state.dart';
 
 final achievementsProvider = StreamProvider<List<Achievement>>((ref) {
@@ -40,9 +38,14 @@ class AchievementController extends StateNotifier<MutationState> {
     final user = _ref.read(currentUserProvider);
     if (user == null) return false;
 
-    final habits = _ref.read(habitsProvider).valueOrNull ?? const [];
-    final logs = _ref.read(logsProvider).valueOrNull ?? const [];
-    final unlocked = _ref.read(unlockedTypesProvider);
+    final habits = await _ref.read(habitRepositoryProvider).getHabits(user.id);
+    final logs = await _ref.read(habitLogRepositoryProvider).getLogs(user.id);
+    final unlocked =
+        (await _ref
+                .read(achievementRepositoryProvider)
+                .getAchievements(user.id))
+            .map((achievement) => achievement.type)
+            .toSet();
     final earned = AchievementEngine.evaluate(
       habits: habits,
       logs: logs,
