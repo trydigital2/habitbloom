@@ -93,15 +93,18 @@ class HabitController extends StateNotifier<MutationState> {
       await _ref
           .read(habitRepositoryProvider)
           .deleteHabit(habitId: habitId, userId: user.id);
+      await _ref.read(notificationServiceProvider).cancelHabitReminder(habitId);
       await _syncReminders();
       return 'Habit deleted';
     });
   }
 
   Future<void> _syncReminders() async {
+    final user = _ref.read(currentUserProvider);
+    if (user == null) return;
     final enabled =
         _ref.read(userProfileProvider).value?.notificationsEnabled ?? true;
-    final habits = _ref.read(habitsProvider).valueOrNull ?? const <Habit>[];
+    final habits = await _ref.read(habitRepositoryProvider).getHabits(user.id);
     await _ref
         .read(notificationServiceProvider)
         .syncReminders(habits, enabled: enabled);
