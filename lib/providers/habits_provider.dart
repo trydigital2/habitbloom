@@ -57,12 +57,12 @@ class HabitController extends StateNotifier<MutationState> {
       return false;
     }
     return _run(() async {
-      final saved = await _ref
+      await _ref
           .read(habitRepositoryProvider)
           .addHabit(habit.copyWith(userId: current.id));
       await _syncReminders();
       await _ref.read(achievementControllerProvider.notifier).evaluate();
-      return saved.id;
+      return 'Habit created';
     });
   }
 
