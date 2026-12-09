@@ -15,10 +15,14 @@ class LocalStorageService {
   Future<Map<String, dynamic>> readMap(String key) async {
     final raw = (await prefs).getString(key);
     if (raw == null || raw.isEmpty) return <String, dynamic>{};
-    final decoded = jsonDecode(raw);
-    return decoded is Map
-        ? Map<String, dynamic>.from(decoded)
-        : <String, dynamic>{};
+    try {
+      final decoded = jsonDecode(raw);
+      return decoded is Map
+          ? Map<String, dynamic>.from(decoded)
+          : <String, dynamic>{};
+    } on FormatException {
+      return <String, dynamic>{};
+    }
   }
 
   Future<void> writeMap(String key, Map<String, dynamic> value) async {
@@ -27,12 +31,18 @@ class LocalStorageService {
 
   Future<List<Map<String, dynamic>>> readList(String key) async {
     final raw = (await prefs).getStringList(key) ?? const <String>[];
-    return raw.map((item) {
-      final decoded = jsonDecode(item);
-      return decoded is Map
-          ? Map<String, dynamic>.from(decoded)
-          : <String, dynamic>{};
-    }).toList();
+    final entries = <Map<String, dynamic>>[];
+    for (final item in raw) {
+      try {
+        final decoded = jsonDecode(item);
+        if (decoded is Map) {
+          entries.add(Map<String, dynamic>.from(decoded));
+        }
+      } on FormatException {
+        continue;
+      }
+    }
+    return entries;
   }
 
   Future<void> writeList(String key, List<Map<String, dynamic>> value) async {
