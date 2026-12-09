@@ -36,7 +36,9 @@ class HabitLogRepository {
   }) async {
     final logs = await getLogsForHabit(habitId: habitId, userId: userId);
     final key = DateUtilsX.dateKey(day);
-    return logs.where((log) => log.completionDate == key).firstOrNull;
+    return logs
+        .where((log) => log.isCompleted && log.completionDate == key)
+        .firstOrNull;
   }
 
   Future<void> complete({
