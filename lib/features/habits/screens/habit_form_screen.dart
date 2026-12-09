@@ -6,6 +6,7 @@ import '../../../core/constants/app_spacing.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/constants/habit_catalog.dart';
 import '../../../core/config/app_config.dart';
+import '../../../core/utils/date_utils.dart';
 import '../../../core/utils/validators.dart';
 import '../../../data/models/enums.dart';
 import '../../../data/models/habit.dart';
@@ -99,8 +100,14 @@ class _HabitFormState extends ConsumerState<_HabitForm> {
     _icon = habit?.icon ?? HabitCatalog.defaultIcon;
     _color = habit?.colorValue ?? 0;
     _reminderEnabled = habit?.reminderEnabled ?? false;
-    _reminderTime =
-        _parseTime(habit?.reminderTime) ?? const TimeOfDay(hour: 9, minute: 0);
+    _reminderTime = _initialReminderTime(habit?.reminderTime);
+  }
+
+  TimeOfDay _initialReminderTime(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return const TimeOfDay(hour: 9, minute: 0);
+    }
+    return DateUtilsX.timeFromString(value);
   }
 
   @override
@@ -408,15 +415,5 @@ class _HabitFormState extends ConsumerState<_HabitForm> {
         ? await ref.read(habitControllerProvider.notifier).createHabit(habit)
         : await ref.read(habitControllerProvider.notifier).updateHabit(habit);
     if (saved && mounted) context.go('/habits');
-  }
-
-  TimeOfDay? _parseTime(String? value) {
-    if (value == null) return null;
-    final parts = value.split(':');
-    if (parts.length != 2) return null;
-    final hour = int.tryParse(parts[0]);
-    final minute = int.tryParse(parts[1]);
-    if (hour == null || minute == null) return null;
-    return TimeOfDay(hour: hour, minute: minute);
   }
 }
