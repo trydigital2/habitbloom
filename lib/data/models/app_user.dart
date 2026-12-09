@@ -1,4 +1,5 @@
 import '../../core/utils/json_utils.dart';
+import '../../core/utils/name_utils.dart';
 
 class AppUser {
   const AppUser({
@@ -77,18 +78,5 @@ class AppUser {
     );
   }
 
-  String get initials {
-    final parts = name
-        .trim()
-        .split(RegExp(r'\s+'))
-        .where((part) => part.isNotEmpty)
-        .toList();
-    if (parts.isEmpty) return 'HB';
-    if (parts.length == 1) {
-      return parts.first
-          .substring(0, parts.first.length >= 2 ? 2 : parts.first.length)
-          .toUpperCase();
-    }
-    return '${parts.first[0]}${parts.last[0]}'.toUpperCase();
-  }
+  String get initials => NameX.initials(name);
 }

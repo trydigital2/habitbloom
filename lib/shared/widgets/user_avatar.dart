@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import '../../core/constants/app_spacing.dart';
+import '../../core/utils/name_utils.dart';
 
 class UserAvatar extends StatelessWidget {
   const UserAvatar({
@@ -34,7 +35,7 @@ class UserAvatar extends StatelessWidget {
       onBackgroundImageError: image == null ? null : (_, _) {},
       child: image == null
           ? Text(
-              _initials(name),
+              NameX.initials(name),
               style: TextStyle(
                 color: theme.colorScheme.primary,
                 fontSize: radius * 0.55,
@@ -45,21 +46,6 @@ class UserAvatar extends StatelessWidget {
     );
     if (onTap == null) return avatar;
     return GestureDetector(onTap: onTap, child: avatar);
-  }
-
-  String _initials(String value) {
-    final parts = value
-        .trim()
-        .split(RegExp(r'\s+'))
-        .where((part) => part.isNotEmpty)
-        .toList();
-    if (parts.isEmpty) return 'HB';
-    if (parts.length == 1) {
-      return parts.first
-          .substring(0, parts.first.length >= 2 ? 2 : parts.first.length)
-          .toUpperCase();
-    }
-    return '${parts.first[0]}${parts.last[0]}'.toUpperCase();
   }
 }
 
